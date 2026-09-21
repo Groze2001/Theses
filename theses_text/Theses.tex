@@ -268,38 +268,38 @@ The methods are evaluated across three municipalities in northern Spain from the
 
 \chapter*{List of Acronyms}
 
-\begin{acronym}[PRISMA]  
-    \acro{CRISP-DM}{Cross-Industry Standard Process for Data Mining }
-    \acro{IoT}{Internet of Things}
-    \acro{AMI}{Advanced Metering Infrastructure}
-    \acro{SLR}{Systematic Literature Review}
-    \acro{STL}{Seasonal and Trend decomposition using Loess}
-    \acro{PRISMA}{Preferred Reporting Items for Systematic Reviews and Meta-Analyses}
+\begin{acronym}[PRISMA]
     \acro{AI}{Artificial Intelligence}
-    \acro{ML}{Machine Learning}
-    \acro{LSTM}{Long Short-Term Memory}
-    \acro{CINN}{conditional Invertible Neural Networks}
-    \acro{CVA}{conditional Variational Autoencoders}
-    \acro{LOF}{Local Outlier Factor}
-    \acro{SVM}{Support Vector Machine}
-    \acro{PCA}{Principal Component Analysis}
-    \acro{GMMs}{Gaussian Mixture Models}
-    \acro{DR}{Demand Response}
+    \acro{AMI}{Advanced Metering Infrastructure}
     \acro{CNN}{Convolutional Neural Network}
-    \acro{RNN}{Recurrent Neural Network}
-    \acro{CV}{Coefficient of Variation}
-    \acro{COVID}{COVID-19 pandemic}
-    \acro{FE}{Feature Engineering}
     \acro{CNAE}{Clasificación Nacional de Actividades Económicas}
+    \acro{CINN}{conditional Invertible Neural Networks}
+    \acro{COVID}{COVID-19 pandemic}
+    \acro{CRISP-DM}{Cross-Industry Standard Process for Data Mining}
+    \acro{CV}{Coefficient of Variation}
+    \acro{CVA}{conditional Variational Autoencoders}
+    \acro{DR}{Demand Response}
+    \acro{FE}{Feature Engineering}
+    \acro{GMMs}{Gaussian Mixture Models}
+    \acro{IoT}{Internet of Things}
+    \acro{LSTM}{Long Short-Term Memory}
+    \acro{LOF}{Local Outlier Factor}
     \acro{MAE}{Mean Absolute Error}
-    \acro{RMSE}{Root Mean Squared Error}
     \acro{MAPE}{Mean Absolute Percentage Error}
-    \acro{sMAPE}{Symmetric Mean Absolute Percentage Error}
-    \acro{pp}{percentage point}
-    \acro{SARIMA}{Seasonal Autoregressive Integrated Moving Average}
-    \acro{\ac{SARIMAX}}{Seasonal Autoregressive Integrated Moving Average with eXogenous inputs}
-    \acro{RF}{Random Forest}
+    \acro{ML}{Machine Learning}
     \acro{NBEATS}[N-BEATS]{Neural Basis Expansion Analysis for Time Series}
+    \acro{PCA}{Principal Component Analysis}
+    \acro{PRISMA}{Preferred Reporting Items for Systematic Reviews and Meta-Analyses}
+    \acro{pp}{percentage point}
+    \acro{RF}{Random Forest}
+    \acro{RNN}{Recurrent Neural Network}
+    \acro{RMSE}{Root Mean Squared Error}
+    \acro{SARIMA}{Seasonal Autoregressive Integrated Moving Average}
+    \acro{SARIMAX}{Seasonal Autoregressive Integrated Moving Average with eXogenous inputs}
+    \acro{SLR}{Systematic Literature Review}
+    \acro{sMAPE}{Symmetric Mean Absolute Percentage Error}
+    \acro{STL}{Seasonal and Trend decomposition using Loess}
+    \acro{SVM}{Support Vector Machine}
 \end{acronym}
 \acresetall
 
@@ -408,54 +408,31 @@ A systematic literature review \ac{SLR} was conducted to investigate anomaly det
 
 \subsection{Search Strategy}
 
-The search strategy followed \ac{PRISMA} guidelines and was implemented using Scopus, semantic scholar and web of science. A structured search query was employed, combining three conceptual components:
+The search strategy followed \ac{PRISMA} guidelines and was implemented using Scopus, Semantic Scholar, and Web of Science. Two complementary searches were conducted to capture literature on both general pattern recognition and anomaly detection in energy time-series data. Each search combined three conceptual components:
 \begin{enumerate}[label=(\roman*)]
-    \item Energy-related data sources (``energy readings,'' ``energy consumption,'' ``smart meters,'' ``energy pattern recognition'')
+    \item Energy-related data sources (``energy readings,'' ``energy consumption,'' ``smart meters'')
     \item Temporal data representation (``time series,'' ``time readings'')
     \item Learning paradigms (``unsupervised methods,'' ``supervised methods,'' ``clustering'')
 \end{enumerate}
 
-\begin{table}[ht]
+\begin{table}[htb!]
 \centering
-\caption{Pattern Recognition Search Strategy Components}
-\label{tab:pattern_recognition_search_strategy}
+\caption{Search Strategy Components and Results Across Two Database Queries}
+\label{tab:search_strategy_combined}
 \begin{adjustbox}{max width=\textwidth}
-\begin{tabular}{lp{10cm}}
+\begin{tabular}{lcc}
 \hline
-\textbf{Component} & \textbf{Keywords and Boolean Logic} \\ \hline
-Data Sources & \texttt{"energy reading*" OR "energy consumption" OR "smart meter*" OR "energy pattern recognition"} \\
-Representation & \texttt{AND ("time series" OR "time reading*")} \\
-Paradigms & \texttt{AND ("unsupervised" OR "supervised" OR "cluster*")} \\
-Number of Results & 180 \\ \hline
-\textbf{Final String} & \texttt{TITLE-ABS-KEY( (C1) AND (C2) AND (C3) )} \\ \hline
+\textbf{Component} & \textbf{Query 1: Pattern Recognition} & \textbf{Query 2: Anomaly Detection} \\ \hline
+Data Sources & ``energy pattern recognition'' & ``energy anomaly detection'' \\
+Representation & (Both queries): ``time series'' OR ``time readings'' \\
+Paradigms & (Both queries): ``unsupervised'' OR ``supervised'' OR ``cluster*'' \\
+Total Results per Query & 180 documents & 165 documents \\
+\hline
 \end{tabular}
 \end{adjustbox}
 \end{table}
 
-\begin{enumerate}[label=(\roman*)]
-    \item Energy-related data sources (``energy readings,'' ``energy consumption,'' ``smart meters,'' ``energy anomaly detection'')
-    \item Temporal data representation (``time series,'' ``time readings'')
-    \item Learning paradigms (``unsupervised methods,'' ``supervised methods,'' ``clustering'')
-\end{enumerate}
-\begin{table}[ht]
-\centering
-\caption{Anomaly Detection Search Strategy Components}
-\label{tab:search_strategy}
-\begin{adjustbox}{max width=\textwidth}
-\begin{tabular}{lp{10cm}}
-\hline
-\textbf{Component} & \textbf{Keywords and Boolean Logic} \\ \hline
-Data Sources & \texttt{"energy reading*" OR "energy consumption" OR "smart meter*" OR "energy anomaly detection"} \\
-Representation & \texttt{AND ("time series" OR "time reading*")} \\
-Paradigms & \texttt{AND ("unsupervised" OR "supervised" OR "cluster*")} \\
-Number of Results & 165 \\ \hline
-\textbf{Final String} & \texttt{TITLE-ABS-KEY( (C1) AND (C2) AND (C3) )} \\ \hline
-\end{tabular}
-\end{adjustbox}
-\end{table}
-
-\par
-The combined search strategy was designed to target studies on anomaly detection in energy-related time-series data across supervised, unsupervised, and clustering-based methods.
+The two searches yielded 345 publications combined (180 from pattern recognition + 165 from anomaly detection). The first search (\texttt{TITLE-ABS-KEY((C1) AND (C2) AND (C3))}, where C1--C3 represent components i--iii with ``energy pattern recognition'' in C1) identified literature on general consumption pattern detection. The second search replaced ``energy pattern recognition'' with ``energy anomaly detection'' to capture fault-specific and anomaly-focused contributions. The combined strategy was designed to provide broad coverage of methods for identifying deviations and irregularities in energy time-series data across supervised, unsupervised, and clustering-based approaches.
 
 \subsection{Screening and Selection}
 
@@ -1048,23 +1025,10 @@ Pamplona/Iruna
 \end{adjustbox}
 \end{table}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Forecasting and Anomaly Detection Methodology}
+\label{sec:methodology_forecasting}
 
-\chapter{Results}
-\label{chapter:results}
-
-This chapter reports the empirical results for the three selected municipalities: Vitoria-Gasteiz, Donostia/San Sebastian, and Pamplona/Iruna. The analysis is structured in two sequential stages that reflect the core thesis proposition: that a reliable anomaly detection framework must first establish a high-quality model of normal consumption behaviour before attempting to identify deviations from it.
-
-The first stage (Section~\ref{sec:forecasting}) covers the feature engineering choices, the ten models benchmarked across five families, and their comparative accuracy on the held-out test set. The selection of the best forecasting model is not merely a performance comparison: it determines the quality of the residual signal on which anomaly detection depends. A model that underfits will produce inflated residuals that flag ordinary variation as anomalous; a model that overfits may absorb genuine anomalies into its predictions and suppress the signal entirely.
-
-The second stage (Section~\ref{sec:anomaly}) describes how the best forecaster is used as a baseline to drive five anomaly detection algorithms. The key design insight is that the two stages are tightly coupled: the 2.2\% extreme-residual rate observed at the population level in Chapter~\ref{chapter:Methodology} provides a principled prior for calibrating the contamination parameter of the detectors, and the rolling 30-day z-score replaces the global z-score to keep the anomaly threshold adaptive to seasonal shifts in residual variance. The section compares the sensitivity of each algorithm, examines their cross-method agreement, and identifies the specific days the ensemble flagged across the test window.
-
-All models are evaluated on a common 15\% held-out test set covering August 2021 -- June 2022, a period entirely within the post-COVID phase. Performance is reported on four standard metrics: \ac{MAE}, \ac{RMSE}, \ac{MAPE}, and \ac{sMAPE} \cite{mao_research_2024, hernandez_detection_2024}.
-
-\textbf{Scope and limitations of this framework.} This analysis targets operational anomalies at the municipal aggregate level: consumption deviations driven by external events (weather, social restrictions, holidays) or potential system faults. It is not designed for individual-level fraud detection. A single meter drawing power illegally or a customer with a faulty sensor remains invisible in a municipal aggregate of 15,000+ meters. This is a deliberate trade-off. Aggregation makes forecasting tractable and residuals stable enough to detect genuine disruptions, but at the cost of meter-specific sensitivity. A municipality flagged as anomalous on a given day does not identify which customers deviated; that follow-up requires a second pass at the meter level (Section~\ref{subsec:individual_level}). Fraud detection, if desired, would require either labeling confirmed incidents from historical fault records or transitioning to individual-meter forecasting. The results reported here address the detection of shared municipal-level disruptions, not customer-specific theft or tampering.
-
-\section{Forecasting Pipeline}
-\label{sec:forecasting}
+Having established the data quality, population-level structure, and municipality selection criteria, this section describes the methodological components of the prediction-based anomaly detection framework: feature engineering, model selection, and the ensemble detection strategy. These methodological choices are presented here because they determine how the results are interpreted; a model that underfits will produce inflated residuals that flag ordinary variation as anomalous, while one that overfits may absorb genuine anomalies into its predictions. The quality of the residual signal depends critically on these design decisions.
 
 \subsection{Feature Engineering}
 
@@ -1073,6 +1037,55 @@ Reliable forecasting of aggregate daily consumption requires the model to unders
 The first group consists of nine calendar features that encode temporal context. Rather than treating weekday as a raw integer, which would imply that Sunday and Monday are further apart than Monday and Tuesday, day-of-week and month are encoded as $\sin$/$\cos$ pairs so that the calendar wraps around naturally. Three binary flags complete the group: whether the day falls on a weekend, a public holiday, or a bridge day between a holiday and a weekend.
 
 The second group consists of ten history features that capture the momentum and variability of recent consumption: lags at 1, 7, 14, and 30 days, a 7-day and 30-day rolling mean, a 7-day rolling standard deviation, the 7-day rolling ratio, and week-over-week and day-over-day change rates.
+
+\subsection{Forecasting Models: Selection and Configuration}
+
+Ten models spanning five families were selected for benchmarking. The selection follows directly from the literature review in Chapter~\ref{chapter:LitReview}. Prediction-based anomaly detection requires a forecasting model whose residuals serve as the anomaly signal; the review showed that sequence models (\ac{LSTM}, Transformer variants) and residual block architectures (N-BEATS) consistently outperform statistical baselines on energy time series, while shallow models remain competitive when supplied with strong hand-crafted features. Transformer-based models are excluded due to computational constraints and limited training data per municipality (approximately 1,300 training days per city). The five families evaluated are:
+
+\begin{itemize}
+    \item \textbf{Baselines}: Naive (repeat yesterday's value), Seasonal Naive (repeat the value from exactly 365 days prior), Rolling Mean (7-day average), Ridge regression on the engineered features, and Random Forest (300 estimators, max depth 12).
+    \item \textbf{Statistical}: \ac{SARIMA} with order $(1,1,1)\times(1,1,1)_7$, fitted in log-space to handle non-negativity; \ac{SARIMAX} with the same differencing order and calendar variables as exogenous regressors.
+    \item \textbf{Neural networks}: \ac{LSTM}~v2, a dual-stream architecture that processes history features through a sequential \ac{LSTM} (hidden size 48, 2 layers, dropout 0.3) while a static encoder handles calendar context; N-BEATS~v2, adapted from the N-BEATS architecture: unlike the original purely univariate design, this variant conditions three residual blocks (hidden size 64, dropout 0.2) on the full 19-feature engineering matrix as exogenous context alongside the historical lookback; and Hybrid~v2, which uses the Seasonal Naive 365-day forecast as a structural baseline and trains a residual \ac{LSTM} to correct its systematic errors.
+\end{itemize}
+
+All models are trained on the training split, with hyperparameters and early stopping tuned on the validation split. Final evaluation uses exclusively the held-out test set. Performance is reported on four metrics: \ac{MAE}, \ac{RMSE}, \ac{MAPE}, and \ac{sMAPE}.
+
+\subsection{Anomaly Detection Framework}
+
+The anomaly detection strategy is prediction-based: the selected forecasting model produces a daily forecast $\hat{y}_t$, and the signed residual $e_t = y_t - \hat{y}_t$ serves as the anomaly signal. Rather than relying on a single detector, the framework applies five independent algorithms to a shared feature matrix and flags a day only when at least three of the five agree, requiring a $\geq 3/5$ majority vote. This ensemble approach reduces false positives by ensuring that anomalies are flagged only when multiple algorithms agree.
+
+The five detectors are: rolling z-score threshold (flagging days where $|z| > 3$ in a rolling 30-day window), Isolation Forest, \ac{LOF}, One-Class \ac{SVM}, and K-Means clustering. Key design choices motivated by the literature \cite{zangrando_anomaly_2022, m_z_h_unsupervised_2021} include:
+
+\begin{enumerate}
+    \item A rolling 30-day z-score replaces a global z-score, making the anomaly threshold adaptive to seasonal shifts in residual variance.
+    \item Per-city contamination rates are calibrated from each city's empirical residual distribution, reflecting local consumption patterns.
+    \item An extended feature matrix is constructed for the multivariate detectors: residual, rolling z-score, lag-1d, lag-7d, rolling mean and rolling standard deviation over 7 days.
+    \item K-Means clustering operates on this full multi-dimensional feature matrix rather than on the one-dimensional residual series alone.
+\end{enumerate}
+
+These methodological components are described here to establish the framework before presenting empirical results in Chapter~\ref{chapter:results}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{Results}
+\label{chapter:results}
+
+This chapter reports the empirical results for the three selected municipalities: Vitoria-Gasteiz, Donostia/San Sebastian, and Pamplona/Iruna. The methodology underpinning these results---feature engineering, model selection, and the ensemble anomaly detection framework---was described in Section~\ref{sec:methodology_forecasting} of Chapter~\ref{chapter:Methodology}. This chapter focuses on the empirical evaluation: forecasting accuracy, model comparison, and the anomaly detection outcomes.
+
+The analysis is structured in two sequential stages that reflect the core thesis proposition: that a reliable anomaly detection framework must first establish a high-quality model of normal consumption behaviour before attempting to identify deviations from it.
+
+The first stage (Section~\ref{sec:forecasting}) presents the comparative accuracy of the ten models benchmarked across five families on the held-out test set (August 2021 -- June 2022, a period entirely within the post-COVID phase). The selection of the best forecasting model is not merely a performance comparison: it determines the quality of the residual signal on which anomaly detection depends. A model that underfits will produce inflated residuals that flag ordinary variation as anomalous; a model that overfits may absorb genuine anomalies into its predictions and suppress the signal entirely.
+
+The second stage (Section~\ref{sec:anomaly}) presents how the best forecaster is used as a baseline to drive five anomaly detection algorithms. The key design insight is that the two stages are tightly coupled: the 2.2\% extreme-residual rate observed at the population level in Chapter~\ref{chapter:Methodology} provides a principled prior for calibrating the contamination parameter of the detectors. The section compares the sensitivity of each algorithm, examines their cross-method agreement, and identifies the specific days the ensemble flagged across the test window.
+
+All performance metrics reported here use four standard measures: \ac{MAE}, \ac{RMSE}, \ac{MAPE}, and \ac{sMAPE} \cite{mao_research_2024, hernandez_detection_2024}.
+
+\textbf{Scope and limitations of this framework.} This analysis targets operational anomalies at the municipal aggregate level: consumption deviations driven by external events (weather, social restrictions, holidays) or potential system faults. It is not designed for individual-level fraud detection. A single meter drawing power illegally or a customer with a faulty sensor remains invisible in a municipal aggregate of 15,000+ meters. This is a deliberate trade-off. Aggregation makes forecasting tractable and residuals stable enough to detect genuine disruptions, but at the cost of meter-specific sensitivity. A municipality flagged as anomalous on a given day does not identify which customers deviated; that follow-up requires a second pass at the meter level (Section~\ref{subsec:individual_level}). Fraud detection, if desired, would require either labeling confirmed incidents from historical fault records or transitioning to individual-meter forecasting. The results reported here address the detection of shared municipal-level disruptions, not customer-specific theft or tampering.
+
+\section{Forecasting Pipeline}
+\label{sec:forecasting}
+
+The forecasting methodology, including feature engineering and model selection, is described in Section~\ref{sec:methodology_forecasting}. This section presents empirical results: target variable evaluation, model accuracy comparisons, and the selection of the best forecaster.
 
 \subsection{Target Variable Selection}
 \label{subsec:target_variable}
@@ -1111,17 +1124,9 @@ The empirical comparison reveals that \texttt{avg\_kwh\_per\_user} substantially
 
 Based on both the conceptual stability argument and the clear empirical evidence, \texttt{avg\_kwh} is adopted as the primary forecasting target for all subsequent analysis. All reported metrics, anomaly residuals, and visualisations in this chapter use this series.
 
-\subsection{Models Evaluated}
+\subsection{Models Evaluated and Training}
 
-Ten models spanning five families are benchmarked against each other \cite{hernandez_detection_2024, mao_research_2024, zhang_power_2021}. The selection follows directly from the literature review in Chapter~2. Prediction-based anomaly detection requires a forecasting model whose residuals serve as the anomaly signal; the review showed that sequence models (\ac{LSTM}, Transformer variants) and residual block architectures (N-BEATS) consistently outperform statistical baselines on energy time series, while shallow models remain competitive when supplied with strong hand-crafted features \cite{hernandez_detection_2024, zangrando_anomaly_2022}. Transformer-based models, although well-represented in the literature, require substantially larger training sets and significantly higher computational resources than were available for three city-level series of approximately 1,300 training days each \cite{himeur_artificial_2021}; they are therefore excluded. Within the neural families, \ac{LSTM} is included as the dominant sequence architecture in the reviewed studies, N-BEATS as a strong residual block alternative that requires no structural assumptions about the series, and a Seasonal Naive hybrid as a way to encode domain knowledge (annual seasonality) directly into the forecasting structure rather than leaving it for the model to discover. The five baselines provide a performance floor: any model that cannot outperform a 7-day rolling mean or a year-ago copy on a dataset with strong annual structure should not be used for anomaly detection.
-
-\begin{itemize}
-    \item Baselines: Naive (repeat yesterday's value), Seasonal Naive (repeat the value from exactly 365 days prior), Rolling Mean (7-day average), Ridge regression on the engineered features, and Random Forest (300 estimators, max depth 12).
-    \item Statistical: \ac{SARIMA} with order $(1,1,1)\times(1,1,1)_7$, fitted in log-space to handle non-negativity; \ac{SARIMAX}} with the same differencing order and calendar variables as exogenous regressors.
-    \item Neural networks: \ac{LSTM}~v2, a dual-stream architecture that processes history features through a sequential \ac{LSTM} \cite{hochreiter_lstm_1997} (hidden size 48, 2 layers, dropout 0.3) while a static encoder handles calendar context; \ac{NBEATS}~v2, adapted from the N-BEATS architecture of \cite{oreshkin_nbeats_2020}: unlike the original purely univariate design, this variant conditions three residual blocks (hidden size 64, dropout 0.2) on the full 19-feature engineering matrix as exogenous context alongside the historical lookback; and Hybrid~v2, which uses the Seasonal Naive 365-day forecast as a structural baseline and trains a residual \ac{LSTM} to correct its systematic errors.
-\end{itemize}
-
-All models are trained on the training split, with hyperparameters and early stopping tuned on the validation split. Early stopping terminates model training when validation loss stops improving, preventing the model from overfitting to the training data by learning noise rather than generalizable patterns. Final evaluation uses exclusively the held-out test set, which none of the models ever saw during development. Performance is reported on four metrics: \ac{MAE}, \ac{RMSE}, \ac{MAPE}, and \ac{sMAPE}.
+The ten models spanning five families (Baselines, Statistical, and Neural) are described in Section~\ref{sec:methodology_forecasting}. All models were trained on the training split, with hyperparameters and early stopping tuned on the validation split. Final evaluation uses exclusively the held-out test set. Performance is reported on four metrics: \ac{MAE}, \ac{RMSE}, \ac{MAPE}, and \ac{sMAPE}.
 
 \subsection{Impact of Feature Engineering}
 \label{subsec:feature_impact}
@@ -1399,21 +1404,10 @@ Vitoria-Gasteiz exhibits the sharpest gap: training flags 0.39\% of days, test f
 
 The GoiEner dataset has no labeled anomaly records. No one has gone through the data and confirmed which days were genuinely anomalous. That means standard classification metrics (precision, recall, F1) cannot be computed here. The evaluation in this section is descriptive: the methods are compared on how many days they flag, how much they agree with each other, and whether the flagged days line up with real events. That is not the same as a performance benchmark, and it should be read as such.
 
-\subsection{Framework}
+\subsection{Framework and Implementation}
 \label{subsec:anomaly_framework}
 
-The anomaly detection strategy is prediction-based: \ac{NBEATS}~v2 produces a daily forecast $\hat{y}_t$, and the signed residual $e_t = y_t - \hat{y}_t$ serves as the anomaly signal. A residual measures the difference between observed and predicted values; large residuals indicate either model errors or genuine disruptions in consumption patterns, while small residuals suggest the model accurately captured expected behavior. A large positive residual means actual consumption exceeded what the model expected; a large negative residual means consumption fell well below expectations. Both directions can reflect genuine anomalies: unexpected demand surges or unexplained drops \cite{zangrando_anomaly_2022}.
-
-Rather than relying on a single detector, the framework applies five independent algorithms to a shared feature matrix and flags a day only when at least three of the five agree, requiring a $\geq 3/5$ majority vote. A majority-vote ensemble combines multiple independent detectors; the consensus requirement reduces false positives by ensuring that anomalies are flagged only when multiple algorithms agree, rather than when a single algorithm alone might trigger an alert. One of those detectors is a rolling z-score with a threshold of $|z| > 3$. A rolling metric is computed over a fixed-length window that shifts forward one time step at a time, making the metric adaptive to recent data rather than anchored to a long-run average. As noted in Section~\ref{sec:residuals}, residuals are heavy-tailed (median kurtosis $\approx 15$--16). Kurtosis measures the tailedness of a distribution; heavy-tailed distributions have more extreme outliers than a normal distribution (which has kurtosis $\approx 3$), and here kurtosis $>10$ indicates pronounced heavy tails. Under such kurtosis, the tail beyond $3\sigma$ is much larger than the 0.27\% expected from a normal distribution, which is exactly what the empirical 2.2\% extreme-event rate reflects. The z-score here is used as an operational rule: flag days where the rolling residual exceeds three local standard deviations. Its role in the ensemble is deliberately conservative, and the results confirm this: it flags zero or one days across all three cities. The other four detectors do the heavier lifting, and the ensemble vote ensures no single method dominates. This conservative threshold reduces false positives considerably compared to any single detector acting alone. Four design choices motivated by the literature further improve robustness \cite{zangrando_anomaly_2022, m_z_h_unsupervised_2021, zhang_anomaly_2011}:
-
-\begin{enumerate}
-    \item A rolling 30-day z-score replaces a global z-score, making the anomaly threshold adaptive to seasonal shifts in residual variance rather than anchored to a long-run average that may not reflect recent behaviour.
-    \item Per-city contamination rates are calibrated from each city's empirical residual distribution rather than using the hard-coded 2.2\% extreme-event rate observed at the population level (Section~\ref{sec:residuals}). Contamination rate is the expected percentage of anomalies in a dataset; it is calibrated per-city to reflect local consumption patterns rather than assuming a one-size-fits-all threshold.
-    \item An extended feature matrix is constructed for the multivariate detectors: residual, rolling z-score, lag-1d, lag-7d, rolling mean and rolling standard deviation over 7 days \cite{m_z_h_unsupervised_2021}.
-    \item K-Means clustering operates on this full multi-dimensional feature matrix rather than on the one-dimensional residual series alone, so that the shape of the residual neighbourhood, not just its magnitude, informs the clustering \cite{zhang_anomaly_2011}.
-\end{enumerate}
-
-The five detectors are: rolling z-score threshold, Isolation Forest \cite{liu_isolation_2008}, \ac{LOF} \cite{breunig_lof_2000}, One-Class \ac{SVM} \cite{scholkopf_estimating_2001}, and K-Means \cite{zangrando_anomaly_2022, m_z_h_unsupervised_2021}. Unless stated otherwise, results in this section come from the improved pipeline run (\texttt{anomaly\_detection\_results\_improved/}), which introduced per-city contamination calibration. An earlier run (\texttt{anomaly\_detection\_results/}) used a fixed global rate and was replaced by this version.
+The anomaly detection strategy and framework, including the five-detector ensemble, rolling z-score window, feature matrix construction, and per-city contamination calibration, are described in Section~\ref{sec:methodology_forecasting}. The five detectors are: rolling z-score threshold, Isolation Forest, \ac{LOF}, One-Class \ac{SVM}, and K-Means. Results presented here come from the improved pipeline, which introduced per-city contamination calibration based on empirical residual distributions. Unless stated otherwise, anomaly detection results are based on N-BEATS v2 residuals, which were selected as the base forecaster in the forecasting results section.
 
 \subsection{Anomaly Detection Results}
 
