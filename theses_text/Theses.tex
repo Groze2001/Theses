@@ -1,4 +1,4 @@
-﻿\documentclass[12pt,reqno, twoside]{amsbook}
+\documentclass[12pt,reqno, twoside]{amsbook}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \usepackage{eurosym}
 \usepackage{placeins}
@@ -140,78 +140,44 @@
 
 \sffamily
 \begin{flushleft}
-\includegraphics[width=6.03cm]{images/iscte}\\[3mm]
+\includegraphics[width=6.03cm]{images/iscte}\\[8mm]
+{\color{coverline}\rule{\textwidth}{0.8pt}}\\[22mm]
 \begin{large}
 {\fontfamily{Montserrat-TOsF}\selectfont
-
-~\\
-~\\
-Pattern Detection in Energy Consumption\\
-~\\
-~\\
-Gonçalo Rosa\
-~\\
-~\\
-Master's in Data Science\\
-~\\
-~\\
-~\\
+\textbf{Pattern Detection in Energy Consumption}\\[18mm]
+Gonçalo Casaleiro Pereira Tomás Rosa\\[18mm]
+Master in Data Science\\[18mm]
 Supervisor:\\
-PhD Ana Maria de Almeida, Associate Professor,  \\
-ISCTE, Departamento de Ciências e Tecnologias de Informação\\
-~\\
-Co-Supervisor:\\
+PhD Ana Maria de Almeida, Associate Professor,\\
+Iscte -- Instituto Universitário de Lisboa\\[10mm]
 PhD Diana Mendes, Associate Professor,\\
-ISCTE, Departamento de Ciências e Tecnologias de Informação \\
-~\\
-~\\
-~\\
-July 2026}
+Iscte -- Instituto Universitário de Lisboa\\[22mm]
+July, 2026}
 \end{large}
 \end{flushleft}
 \thispagestyle{empty}
-\cleardoublepage
+\clearpage
 \begin{flushleft}
- % \includegraphics[width=6.03cm]{images/ista.png}\\[7mm]
- \begin{figure}[h]
-  \centering
-  \subfloat{\includegraphics[width=.34\linewidth]{images/ista.png}}\hfill
-  \subfloat {\includegraphics[width=.34\linewidth]{images/ibs.png}}
-\end{figure}
+\includegraphics[width=6.03cm]{images/ibs.png}\\[8mm]
+{\color{coverline}\rule{\textwidth}{0.8pt}}\\[8mm]
 \begin{large}
 {\fontfamily{Montserrat-TOsF}\selectfont
-
-~\\
-~\\
-Department of Information Sciences and Technologies
-~\\
-Department of Quantitative Methods for Management and Economics
-~\\
-~\\
-Pattern Detection in Energy Consumption\\
-~\\
-~\\
-Gonçalo Rosa\\
-~\\
-~\\
-Master's in Data Science\\
-~\\
-~\\
-~\\
+Department of Information Science and Technology\\
+Department of Quantitative Methods for Management and Economics\\[10mm]
+\textbf{Pattern Detection in Energy Consumption}\\[12mm]
+Gonçalo Casaleiro Pereira Tomás Rosa\\[12mm]
+Master in Data Science\\[12mm]
 Supervisor:\\
-PhD Ana Maria de Almeida, Associate Professor,  \\
-ISCTE, Departamento de Ciências e Tecnologias de Informação\\
-~\\
-Co-Supervisor:\\
+PhD Ana Maria de Almeida, Associate Professor,\\
+Department of Information Science and Technology,\\
+Iscte -- Instituto Universitário de Lisboa\\[8mm]
 PhD Diana Mendes, Associate Professor,\\
-ISCTE, Departamento de Ciências e Tecnologias de Informação \\
-~\\
-~\\
-~\\
-July 2026}
+Department of Quantitative Methods for Management and Economics,\\
+Iscte -- Instituto Universitário de Lisboa\\[12mm]
+July, 2026}
 \end{large}
-  \end{flushleft}
-  \thispagestyle{empty}
+\end{flushleft}
+\thispagestyle{empty}
 \rmfamily
 \normalsize
 \frontmatter
@@ -1137,13 +1103,13 @@ Table~\ref{tab:feature_ablation} reports the \ac{MAPE} for each model under both
 
 Traditional models benefit substantially. Ridge regression and Random Forest cannot learn temporal autocorrelation on their own; without explicit lag and rolling features their \ac{MAPE} climbs to 10--19\% across all cities. With the history features the same models drop to 3--8\%, a reduction of 7--14 percentage points. This confirms that feature engineering is the primary driver of accuracy for shallow models.
 
-\ac{SARIMA} benefits substantially from exogenous calendar regressors. The \emph{No FE} column corresponds to plain \ac{SARIMA} (no exogenous variables); the \emph{With FE} column reports \ac{SARIMAX}} using the nine calendar features as exogenous input. The improvement is large on Donostia ($-$16~\ac{pp}) and Pamplona ($-$21~\ac{pp}), though Vitoria remains difficult for both (52.99\% even with \ac{SARIMAX}}). \ac{SARIMA}-family models are highly city-dependent.
+\ac{SARIMA} benefits substantially from exogenous calendar regressors. The \emph{No FE} column corresponds to plain \ac{SARIMA} (no exogenous variables); the \emph{With FE} column reports \ac{SARIMAX} using the nine calendar features as exogenous input. The improvement is large on Donostia ($-$16~\ac{pp}) and Pamplona ($-$21~\ac{pp}), though Vitoria remains difficult for both (52.99\% even with \ac{SARIMAX}). \ac{SARIMA}-family models are highly city-dependent.
 
 N-BEATS v2 is feature-agnostic. The differences between the two runs are below half a percentage point on every city ($|\Delta| \leq 0.5$~\ac{pp}). N-BEATS v2 already learns temporal patterns from its 30-day raw lookback window; explicit lag features add no additional signal.
 
 \ac{LSTM} v2 and Hybrid v2 are hurt by the extra features. \ac{LSTM} v2 is 2--3~\ac{pp} \emph{worse} with feature engineering than without it. The likely cause is redundancy: the sequential \ac{LSTM} stream already reads the raw lookback window, so feeding it explicit lag and rolling features creates correlated inputs that confuse the gradient signal during training and encourage overfitting. Hybrid v2 shows an even more pronounced deterioration (10--14~\ac{pp}), because the Residual \ac{LSTM} corrector receives the same redundant lag features that are already implicitly captured by the Seasonal Naive component, degrading its ability to model the true residual.
 
-The overall picture is that feature engineering is a net positive for the benchmark as a whole, because the large gains for Ridge, \ac{RF}, and \ac{SARIMAX}} outweigh the modest losses for the neural sequence models. However, if only neural models are considered, the raw calendar context is sufficient and history features are at best neutral. The feature ablation also provides indirect guidance for future individual-level work: \ac{NBEATS}~v2's insensitivity to engineered history features suggests its accuracy derives from structural patterns in the raw lookback window rather than hand-crafted lag statistics, a property likely to be more robust to the higher noise levels of individual smart meter series than the feature-dependent models.
+The overall picture is that feature engineering is a net positive for the benchmark as a whole, because the large gains for Ridge, \ac{RF}, and \ac{SARIMAX} outweigh the modest losses for the neural sequence models. However, if only neural models are considered, the raw calendar context is sufficient and history features are at best neutral. The feature ablation also provides indirect guidance for future individual-level work: \ac{NBEATS}~v2's insensitivity to engineered history features suggests its accuracy derives from structural patterns in the raw lookback window rather than hand-crafted lag statistics, a property likely to be more robust to the higher noise levels of individual smart meter series than the feature-dependent models.
 
 \begin{table}[htbp]
 \centering
@@ -1200,7 +1166,7 @@ All other features (17)       & $<$0.001 & 0.009 & $<$0.001 \\
 
 \subsection{Forecasting Results}
 
-Table~\ref{tab:forecast_results} reports test-set results. Several patterns stand out. The two simplest baselines (Naive and Rolling Mean) range from 16\% to 33\% \ac{MAPE} depending on the city, far above every feature-based and neural model, ruling out recent-history-only approaches for this dataset. Seasonal Naive does substantially better by reusing year-ago values, settling at 9--12\% \ac{MAPE} across the three cities. \ac{SARIMA} is unreliable: it reaches 74.85\% on Vitoria-Gasteiz despite log-space fitting, and even on its best city it trails the neural models. \ac{SARIMAX}} is more competitive and achieves a strong 3.15\% on Donostia/San Sebastian, but collapses to 52.99\% on Vitoria-Gasteiz, making it too city-dependent to serve as a general solution.
+Table~\ref{tab:forecast_results} reports test-set results. Several patterns stand out. The two simplest baselines (Naive and Rolling Mean) range from 16\% to 33\% \ac{MAPE} depending on the city, far above every feature-based and neural model, ruling out recent-history-only approaches for this dataset. Seasonal Naive does substantially better by reusing year-ago values, settling at 9--12\% \ac{MAPE} across the three cities. \ac{SARIMA} is unreliable: it reaches 74.85\% on Vitoria-Gasteiz despite log-space fitting, and even on its best city it trails the neural models. \ac{SARIMAX} is more competitive and achieves a strong 3.15\% on Donostia/San Sebastian, but collapses to 52.99\% on Vitoria-Gasteiz, making it too city-dependent to serve as a general solution.
 
 Ridge Features and Random Forest include \texttt{pct\_rank\_global}, the percentile rank of a city's consumption relative to all other municipalities on the \emph{same day}, which requires cross-sectional information that is unavailable at real forecast time. These models are therefore marked with an asterisk and excluded from the best-model comparison. Among the remaining models, \ac{NBEATS} v2 achieves the most consistent results across all three cities (\ac{MAPE} of 5.31\% in Vitoria-Gasteiz, 3.38\% in Donostia/San Sebastian, and 4.42\% in Pamplona/Iruna) and is therefore selected as the base forecaster for the anomaly detection stage. Hybrid v2 is inconsistent (22\%--38\% across the three cities), and \ac{LSTM} v2 trails \ac{NBEATS} v2 by 2.4--4.4 percentage points. The reliability of these single-run results is assessed in Section~\ref{subsec:bootstrap}.
 
@@ -1315,7 +1281,7 @@ Random Forest               & 5.42 & 0.03 & \textbf{3.28} & 0.02 & \textbf{4.65}
 
 The three target series are short, roughly 1,300 training days per city, and dominated by annual structure. Seasonal Naive does nothing more sophisticated than repeat last year's value, and it already reaches 9--12\% \ac{MAPE} (Table~\ref{tab:forecast_results}). That single fact sets the bar for the whole comparison: with this little data and this much seasonality, a model earns its place by capturing the annual cycle and calendar effects well, not by modeling long or complex sequences. It also rules out attention-based architectures outright; they need far more training data than three municipal series can offer.
 
-\ac{NBEATS}~v2 fits that requirement structurally. Its residual blocks decompose the series into trend and seasonal basis expansions on their own, conditioned on the 19-feature engineering matrix for calendar context. Ridge and Random Forest have no such mechanism; they need hand-crafted lag and rolling statistics to represent temporal structure at all. \ac{SARIMA} and \ac{SARIMAX}} fare worse still: Vitoria-Gasteiz's COVID-disrupted middle years push \ac{SARIMA} to 74.85\% \ac{MAPE}, well past anything workable.
+\ac{NBEATS}~v2 fits that requirement structurally. Its residual blocks decompose the series into trend and seasonal basis expansions on their own, conditioned on the 19-feature engineering matrix for calendar context. Ridge and Random Forest have no such mechanism; they need hand-crafted lag and rolling statistics to represent temporal structure at all. \ac{SARIMA} and \ac{SARIMAX} fare worse still: Vitoria-Gasteiz's COVID-disrupted middle years push \ac{SARIMA} to 74.85\% \ac{MAPE}, well past anything workable.
 
 The ablation in Section~\ref{subsec:feature_impact} backs this up. Strip out all ten history features and \ac{NBEATS}'s \ac{MAPE} moves by at most 0.5 percentage points (Table~\ref{tab:feature_ablation}). Ridge and Random Forest lose 7--14pp under the same cut. That gap is why the \ac{NBEATS} result in Table~\ref{tab:forecast_results} can be trusted where the leakage-marked Ridge Features and Random Forest results cannot (Section~\ref{subsec:rf_importance}). Those two models lean on \texttt{pct\_rank\_global} and \texttt{zscore\_municipality}, both of which require same-day data from every other municipality and would not exist at real forecast time. N-BEATS never needed them. Its accuracy comes from the 30-day raw lookback and calendar encodings, features that are available on any given day in production.
 
