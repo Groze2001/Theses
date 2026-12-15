@@ -70,7 +70,7 @@ Know these before you walk in. If one comes up, correct it plainly; do not defen
 
 \qa{Low}{Smaller slips}
 {A careful reader may notice these.}
-{Acknowledge each in one sentence. (1) The feature-importance caption still says ``**** marks values pending computation''; the values are final (in \texttt{results/feature\_importance\_top3/}). (2) The thesis gives 66.6\% for Random Forest \texttt{lag\_1d}; the file says 66.0\%. (3) The ``bootstrap'' is 100 training runs with seeds 0--99; no data are resampled. Call it ``repeated training over 100 seeds''. (4) The PRISMA counts $\approx 60$ and $\approx 30$ were estimated, not logged; the 345 records and 14 included studies are exact. (5) The thesis says ``around 5,500 users'' were excluded; 25,559 $-$ 19,709 = 5,850.}
+{Acknowledge each in one sentence. (1) The feature-importance caption still says ``**** marks values pending computation''; the values are final (in \texttt{results/feature\_importance\_top3/}). (2) The thesis gives 66.6\% for Random Forest \texttt{lag\_1d}; the file says 66.0\%. (3) The ``bootstrap'' is 100 training runs with seeds 0--99; no data are resampled. Call it ``repeated training over 100 seeds''. (4) The PRISMA counts $\approx 60$ and $\approx 30$ were estimated, not logged; the 345 records and 14 included studies are exact. (5) Users removed: 25,559 $-$ 19,709 = 5,850, made up of 5,561 with no usable merged series (25,559 $-$ 19,998) and 289 with more than 5\% missing data (19,998 $-$ 19,709). Make sure the deck and thesis give the split, not a single ``5,500'' figure.}
 {Bring these five as a one-line erratum list on paper.}
 
 %==========================================================
@@ -109,7 +109,7 @@ Know these before you walk in. If one comes up, correct it plainly; do not defen
 
 \qa{Medium}{You removed 5,850 users (23\%). Does that bias the results?}
 {Selection bias.}
-{Users were removed for more than 5\% missing data or a failed merged imputed series, which STL needs. The bias is probably towards stable, long-lived meters. The retained population is still dominated by households, like the full dataset. An easy check to offer: compare tariff and sector shares of excluded vs retained users.}
+{Of the 5,850 removed, 5,561 had no usable merged imputed series (which STL needs) and only 289 exceeded 5\% missing data. The bias is probably towards stable, long-lived meters. The retained population is still dominated by households, like the full dataset. An easy check to offer: compare tariff and sector shares of excluded vs retained users.}
 {25,559 $\rightarrow$ 19,709 users; 80.7\% households; 90.8\% tariff p1--p2.}
 
 \qa{Medium}{Why these 3 cities, why 100 users per day, and are 3 cities enough?}
