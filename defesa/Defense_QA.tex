@@ -2,6 +2,7 @@
 \usepackage[a4paper,margin=2.2cm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
+\usepackage[portuguese]{babel}
 \usepackage{lmodern}
 \usepackage{xcolor}
 \usepackage{enumitem}
@@ -19,212 +20,212 @@
 \titleformat{\subsection}{\normalsize\bfseries\color{forest}}{}{0em}{}
 \titlespacing*{\subsection}{0pt}{1.4ex}{0.4ex}
 
-% \qa{level}{question}{why they ask}{how to answer}{numbers}
+% \qa{nível}{pergunta}{porque perguntam}{como responder}{números}
 \newcommand{\qa}[5]{%
   \subsection{\textcolor{amber}{[#1]}\ #2}
-  {\color{muted}\textbf{Why they ask.} #3}\par
-  \textbf{How to answer.} #4\par
-  \colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small\textbf{Have ready:} #5}}\par\medskip}
+  {\color{muted}\textbf{Porque perguntam.} #3}\par
+  \textbf{Como responder.} #4\par
+  \colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small\textbf{Ter à mão:} #5}}\par\medskip}
 
 \begin{document}
 
-{\color{forest}\LARGE\bfseries Defense preparation: likely questions and how to answer them}\par
+{\color{forest}\LARGE\bfseries Preparação da defesa: perguntas prováveis e como responder}\par
 \vspace{0.4ex}
-{\color{muted}Pattern Detection in Energy Consumption \textperiodcentered{} Gonçalo Casaleiro Pereira Tomás Rosa \textperiodcentered{} Master in Data Science, Iscte}
+{\color{muted}Pattern Detection in Energy Consumption \textperiodcentered{} Gonçalo Casaleiro Pereira Tomás Rosa \textperiodcentered{} Mestrado em Ciência de Dados, Iscte}
 
 \vspace{1ex}
-Each question is tagged by how likely it is: \textcolor{amber}{\textbf{[High]}}, \textcolor{amber}{\textbf{[Medium]}} or \textcolor{amber}{\textbf{[Low]}}. Numbers come from the thesis and were checked against the code and the files in \texttt{results/}. Where the two disagree, this document says so.
+Cada pergunta tem uma etiqueta com a sua probabilidade: \textcolor{amber}{\textbf{[Alta]}}, \textcolor{amber}{\textbf{[Média]}} ou \textcolor{amber}{\textbf{[Baixa]}}. Os números vêm da tese e foram verificados no código e nos ficheiros em \texttt{results/}. Quando os dois não coincidem, este documento indica-o.
 
-\section*{How to answer any hard question}
+\section*{Como responder a qualquer pergunta difícil}
 \begin{enumerate}[leftmargin=1.4em,itemsep=0.2ex]
-  \item \textbf{Agree with what is true.} If the point is a real limitation, say so in the first sentence.
-  \item \textbf{Give the reason.} Explain why you made that choice at the time (data size, compute, no labels).
-  \item \textbf{Point to evidence.} Name the table or analysis that supports you.
-  \item \textbf{Say what you would do next.} End on a concrete, credible next step.
+  \item \textbf{Concordar com o que é verdade.} Se o ponto é uma limitação real, dizê-lo na primeira frase.
+  \item \textbf{Dar a razão.} Explicar porque se fez aquela escolha na altura (tamanho dos dados, capacidade de computação, ausência de rótulos).
+  \item \textbf{Apontar para as provas.} Indicar a tabela ou a análise que sustenta a resposta.
+  \item \textbf{Dizer o que se faria a seguir.} Terminar com um próximo passo concreto e credível.
 \end{enumerate}
-Keep each answer under about one minute. If you do not know, say so and say how you would find out.
+Manter cada resposta abaixo de cerca de um minuto. Se não souber, dizê-lo e explicar como descobriria.
 
 %==========================================================
-\section{Errors in the submitted document}
-Know these before you walk in. If one comes up, correct it plainly; do not defend it.
+\section{Erros no documento entregue}
+Saber isto antes de entrar. Se algum surgir, corrigir com simplicidade; não o defender.
 
-\qa{High}{Vitoria-Gasteiz test anomaly rate: 1.0\% or 1.43\%?}
-{The main anomaly table gives 1.0\% (9, 10 and 13 Dec 2021). The validation-vs-test and training-vs-test tables give 1.43\% with different dates.}
-{There are three separate N-BEATS runs: the main run and two retrainings. The flag \emph{rate} is stable: below 2\% in every run and every city. The exact \emph{dates} are not. The simultaneous 9 December cluster across cities appears only in the main run. In the retrainings, Pamplona's test flags are 25 Sep and 1 Nov in one, and 1 Nov and 2 Jan in the other. Say: ``The rate is robust, but the dates depend on the training run. That is a limitation. In production I would average the forecasts of the 100 seed runs I already have before computing residuals, so the dates do not depend on one initialisation.'' Do not claim the runs give identical conclusions.}
-{Main run: Vitoria 9, 10, 13 Dec; Donostia 9 Dec, 16 Dec, 7 Jan, 24 Jan (the thesis table lists only 3 of these 4); Pamplona 20, 25 Dec. Retraining: Vitoria 6 Dec, 20 Dec, 2 Jan, 2 May; Donostia 24 Jan, 1 Feb; Pamplona 25 Sep, 1 Nov. K-Means flags 24--27\% of days in the main run and 43--61\% in the retrainings.}
+\qa{Alta}{Taxa de anomalias no teste em Vitoria-Gasteiz: 1,0\% ou 1,43\%?}
+{A tabela principal de anomalias dá 1,0\% (9, 10 e 13 de dezembro de 2021). As tabelas de validação vs teste e de treino vs teste dão 1,43\%, com datas diferentes.}
+{Há três execuções separadas do N-BEATS: a execução principal e dois retreinos. A \emph{taxa} de alertas é estável: abaixo de 2\% em todas as execuções e em todas as cidades. As \emph{datas} exatas não são. O conjunto simultâneo de 9 de dezembro nas várias cidades só aparece na execução principal. Nos retreinos, os alertas de teste de Pamplona são 25 set e 1 nov num deles, e 1 nov e 2 jan no outro. Dizer: ``A taxa é robusta, mas as datas dependem da execução do treino. É uma limitação. Em produção, faria a média das previsões das 100 execuções com sementes diferentes que já tenho antes de calcular os resíduos, para que as datas não dependam de uma única inicialização.'' Não afirmar que as execuções dão conclusões idênticas.}
+{Execução principal: Vitoria 9, 10, 13 dez; Donostia 9 dez, 16 dez, 7 jan, 24 jan (a tabela da tese só lista 3 destas 4); Pamplona 20, 25 dez. Retreino: Vitoria 6 dez, 20 dez, 2 jan, 2 mai; Donostia 24 jan, 1 fev; Pamplona 25 set, 1 nov. O K-Means assinala 24--27\% dos dias na execução principal e 43--61\% nos retreinos.}
 
-\qa{High}{What exactly is \texttt{avg\_kwh}, and what was the per-user target?}
-{Values around 0.3 are described as ``mean kWh per day'', which is implausibly low for a household. The per-user target had a MAPE of 38.95\% in Vitoria.}
-{The code averages each user's hourly readings over the day, then averages across users. So \texttt{avg\_kwh} is the mean \emph{hourly} consumption per meter: 0.3 kWh/h is about 7 kWh per meter per day, which is plausible. The forecasting notebook builds \texttt{avg\_kwh\_per\_user = avg\_kwh / n\_users}, dividing an average by the user count a second time (values around 0.0003). That explains the huge MAPE. Say: ``The per-user variant was a double normalisation, so that comparison was not meaningful and my explanation of it in the thesis is wrong. The choice of \texttt{avg\_kwh} is still correct: it is already per meter, which removes city size and the growth in meter numbers.''}
-{Target comparison as printed: avg\_kwh 5.31 / 3.38 / 4.42\% vs per-user 38.95 / 19.50 / 5.78\% MAPE.}
+\qa{Alta}{O que é exatamente o \texttt{avg\_kwh}, e qual era o alvo por utilizador?}
+{Valores à volta de 0,3 são descritos como ``kWh médios por dia'', o que é implausivelmente baixo para uma habitação. O alvo por utilizador teve um MAPE de 38,95\% em Vitoria.}
+{O código faz a média das leituras horárias de cada utilizador ao longo do dia e depois a média entre utilizadores. Portanto, o \texttt{avg\_kwh} é o consumo médio \emph{horário} por contador: 0,3 kWh/h corresponde a cerca de 7 kWh por contador por dia, o que é plausível. O notebook de previsão constrói \texttt{avg\_kwh\_per\_user = avg\_kwh / n\_users}, ou seja, divide uma média pelo número de utilizadores uma segunda vez (valores à volta de 0,0003). Isso explica o MAPE enorme. Dizer: ``A variante por utilizador era uma dupla normalização, por isso essa comparação não tinha significado e a explicação que dou na tese está errada. A escolha do \texttt{avg\_kwh} continua correta: já é por contador, o que elimina o efeito do tamanho da cidade e do crescimento do número de contadores.''}
+{Comparação dos alvos tal como impressa: avg\_kwh 5,31 / 3,38 / 4,42\% vs por utilizador 38,95 / 19,50 / 5,78\% de MAPE.}
 
-\qa{Medium}{``A municipal aggregate of 15,000+ meters''}
-{The Results chapter says one city aggregates 15,000+ meters, but the whole cleaned dataset has 19,709 users across many municipalities.}
-{It is wrong by about a factor of ten: no city ever exceeds 1,621 active users. Say: ``That sentence is wrong; each city aggregates roughly 500 to 1,600 meters.'' The underlying point still holds: one meter is about 0.1\% of a city's total.}
-{Test-period users: Vitoria 1,143--1,361; Donostia 1,334--1,559; Pamplona 545--721. Full-period average: 990 / 1,055 / 476.}
+\qa{Média}{``Um agregado municipal de mais de 15 000 contadores''}
+{O capítulo de Resultados diz que uma cidade agrega mais de 15 000 contadores, mas todo o conjunto de dados limpo tem 19 709 utilizadores, espalhados por muitos municípios.}
+{Está errado por um fator de cerca de dez: nenhuma cidade ultrapassa alguma vez 1 621 utilizadores ativos. Dizer: ``Essa frase está errada; cada cidade agrega aproximadamente 500 a 1 600 contadores.'' O argumento de fundo mantém-se: um contador representa cerca de 0,1\% do total de uma cidade.}
+{Utilizadores no período de teste: Vitoria 1 143--1 361; Donostia 1 334--1 559; Pamplona 545--721. Média no período completo: 990 / 1 055 / 476.}
 
-\qa{Medium}{The leak: what exactly leaked?}
-{The thesis calls \texttt{zscore\_municipality} a cross-municipal z-score; the code computes something different.}
-{Both leaked features contain the value being forecast. \texttt{pct\_rank\_global} is today's rank across cities. In the forecasting notebook, \texttt{zscore\_municipality} is today's value standardised by the city's own past mean and std, not a cross-municipal score. Either way, they are functions of $y_t$, which is why Random Forest put 99.7\% of its splits on them. All other features are clean: every lag and rolling statistic uses data up to $t-1$, and \texttt{roll7\_ratio}, \texttt{wow\_change} and \texttt{dod\_change} are built from \texttt{lag\_1d} and older lags.}
-{RF impurity importance: 0.515 + 0.485 on the two leaked features. Leak-free models were rerun in the 100-seed experiment.}
+\qa{Média}{A fuga de dados: o que é que vazou exatamente?}
+{A tese chama ao \texttt{zscore\_municipality} um z-score entre municípios; o código calcula outra coisa.}
+{As duas variáveis com fuga contêm o valor que está a ser previsto. O \texttt{pct\_rank\_global} é a posição de hoje entre as cidades. No notebook de previsão, o \texttt{zscore\_municipality} é o valor de hoje padronizado pela média e desvio-padrão passados da própria cidade, e não um score entre municípios. Em qualquer dos casos, são funções de $y_t$, e é por isso que o Random Forest pôs 99,7\% das suas divisões nelas. Todas as outras variáveis estão limpas: cada lag e estatística móvel usa dados até $t-1$, e o \texttt{roll7\_ratio}, o \texttt{wow\_change} e o \texttt{dod\_change} são construídos a partir do \texttt{lag\_1d} e de lags mais antigos.}
+{Impurity importance no RF: 0,515 + 0,485 nas duas variáveis com fuga. Os modelos sem fuga foram executados de novo na experiência com 100 sementes.}
 
-\qa{Low}{Smaller slips}
-{A careful reader may notice these.}
-{Acknowledge each in one sentence. (1) The feature-importance caption still says ``**** marks values pending computation''; the values are final (in \texttt{results/feature\_importance\_top3/}). (2) The thesis gives 66.6\% for Random Forest \texttt{lag\_1d}; the file says 66.0\%. (3) The ``bootstrap'' is 100 training runs with seeds 0--99; no data are resampled. Call it ``repeated training over 100 seeds''. (4) The PRISMA counts $\approx 60$ and $\approx 30$ were estimated, not logged; the 345 records and 14 included studies are exact. (5) Users removed: 25,559 $-$ 19,709 = 5,850, made up of 5,561 with no usable merged series (25,559 $-$ 19,998) and 289 with more than 5\% missing data (19,998 $-$ 19,709). Make sure the deck and thesis give the split, not a single ``5,500'' figure.}
-{Bring these five as a one-line erratum list on paper.}
-
-%==========================================================
-\section{Scope and contribution}
-
-\qa{High}{Your motivation is billing errors on single meters, but you detect anomalies in city totals. Doesn't the method miss the problem you motivated?}
-{This is the biggest gap between the introduction and the results.}
-{Agree first: most single-meter faults are invisible at city level. Give the reason as a design choice, not a tested result. Per-meter forecasting was never run. Single-meter days are dominated by one-off events (holidays, a broken appliance), and it would mean about 20,000 models. Do not say the series are short: retained users have at least a year of data. What the city level catches is \emph{shared} deviations: weather (Storm Filomena), restrictions, holidays, or an error that hits many meters at once, such as a bad firmware or scaling update. It does \emph{not} catch a data-collection outage. \texttt{avg\_kwh} is the mean over meters that reported, and the data were imputed, so missing meters lower \texttt{n\_users} but not the mean. Then the bridge, stated carefully. City flags fall on days when everyone deviates, so ranking meters by raw residual on those days would mostly find large heating households. The useful version subtracts the city's deviation from each meter's and looks for meters that move against the city or far beyond it, every day. It needs per-meter forecasts, which is future work.}
-{One meter $\approx$ 0.1\% of a 1,000-meter city, far below N-BEATS's 4--5\% error. But the mean is not robust: one meter spiking to 100 times normal moves the city mean by about 10\%. A median aggregate would remove that risk.}
-
-\qa{Medium}{What is your main contribution?}
-{Standard opening question.}
-{Three points, 30 seconds. (1) Prediction-based anomaly detection on aggregate GoiEner series, which none of the 14 reviewed studies addressed. Say ``none of the reviewed studies'', not ``the first ever'', because GoiEner is public. (2) A forecasting comparison of 10 models with a feature ablation, detection of a data leak, and 100-seed repeated training. (3) A label-free 3-of-5 ensemble that keeps flags below 2\% of days, many of them matching known events. Do not say every flag is explained: some are not, and dates vary between runs.}
-{14 studies; 10 models (Naive, Seasonal Naive, Rolling Mean, Ridge, RF, SARIMA, SARIMAX, LSTM v2, N-BEATS v2, Hybrid v2); 0.7--1.4\% flagged days in the main run.}
-
-\qa{Medium}{What would you do differently if you started again?}
-{Tests reflection.}
-{Lead with the two that fix the biggest weaknesses. (1) \emph{A synthetic-anomaly test bed}: inject spikes, drops and flat lines of known size into the test series, so precision and recall can be measured without real labels. (2) \emph{Forecasts averaged over seeds before detection}, so flagged dates no longer change between runs. Keep the rest for a follow-up: temperature as an input; a per-meter or per-archetype path planned from the start; a median aggregate alongside the mean; logging every PRISMA stage.}
-{Explain two well rather than listing all of them.}
+\qa{Baixa}{Pequenos deslizes}
+{Um leitor atento pode reparar neles.}
+{Reconhecer cada um numa frase. (1) A legenda da importância das variáveis ainda diz ``**** marks values pending computation''; os valores são finais (em \texttt{results/feature\_importance\_top3/}). (2) A tese dá 66,6\% para o \texttt{lag\_1d} do Random Forest; o ficheiro diz 66,0\%. (3) O ``bootstrap'' são 100 execuções de treino com as sementes 0--99; não há reamostragem dos dados. Chamar-lhe ``treino repetido com 100 sementes''. (4) As contagens PRISMA $\approx 60$ e $\approx 30$ foram estimadas, não registadas; os 345 registos e os 14 estudos incluídos são exatos. (5) Utilizadores removidos: 25 559 $-$ 19 709 = 5 850, dos quais 5 561 sem série combinada utilizável (25 559 $-$ 19 998) e 289 com mais de 5\% de dados em falta (19 998 $-$ 19 709). Confirmar que a apresentação e a tese dão esta divisão, e não um único valor de ``5 500''.}
+{Levar estes cinco pontos numa lista de errata, em papel, uma linha cada.}
 
 %==========================================================
-\section{Literature review}
+\section{Âmbito e contribuição}
 
-\qa{Medium}{Why not Transformers or deep autoencoders, which the literature uses?}
-{The review discusses them, but the pipeline uses none.}
-{Data size: about 1,300 training days per city, far too little for attention models. The review supports simpler detectors: Zangrando et al. found Isolation Forest, LOF and One-Class SVM beat deep autoencoders. N-BEATS is the modern model that suits small data. A Transformer could be tried if more cities or longer histories were pooled.}
-{Seasonal Naive already reaches 9--12\% MAPE: the series are dominated by annual structure.}
+\qa{Alta}{A motivação são erros de faturação em contadores individuais, mas deteta anomalias nos totais das cidades. O método não falha o problema que motivou o trabalho?}
+{É a maior distância entre a introdução e os resultados.}
+{Concordar primeiro: a maioria das avarias de um único contador é invisível ao nível da cidade. Apresentar a razão como uma opção de desenho, não como um resultado testado. A previsão por contador nunca foi executada. Os dias de um único contador são dominados por eventos pontuais (férias, um eletrodoméstico avariado), e seriam cerca de 20 000 modelos. Não dizer que as séries são curtas: os utilizadores retidos têm pelo menos um ano de dados. O que o nível da cidade apanha são desvios \emph{partilhados}: meteorologia (tempestade Filomena), restrições, feriados, ou um erro que afete muitos contadores ao mesmo tempo, como uma atualização de firmware ou de escala mal feita. \emph{Não} apanha uma falha na recolha de dados. O \texttt{avg\_kwh} é a média dos contadores que reportaram, e os dados foram imputados, por isso os contadores em falta baixam o \texttt{n\_users} mas não a média. Depois, a ponte, dita com cuidado. Os alertas da cidade caem em dias em que todos se desviam, por isso ordenar os contadores pelo resíduo bruto nesses dias encontraria sobretudo habitações grandes com aquecimento. A versão útil subtrai o desvio da cidade ao de cada contador e procura, todos os dias, contadores que se movem ao contrário da cidade ou muito para além dela. Isso exige previsões por contador, o que é trabalho futuro.}
+{Um contador $\approx$ 0,1\% de uma cidade com 1 000 contadores, muito abaixo do erro de 4--5\% do N-BEATS. Mas a média não é robusta: um contador que dispare para 100 vezes o normal move a média da cidade em cerca de 10\%. Um agregado pela mediana eliminaria esse risco.}
 
-\qa{Low}{14 studies is a small review. Is it really systematic?}
-{Scope and rigour of the SLR.}
-{The protocol is documented: PRISMA, 3 databases, two query strings, explicit inclusion criteria (energy data, time-series analysis, empirical evaluation). The small final number reflects those criteria. Two references outside the review (N-BEATS on smart meters, ARIMA thresholds) are marked as such. Concede that intermediate screening counts were not logged.}
-{345 records (180 + 165) $\rightarrow$ 14 studies; Scopus, Semantic Scholar, Web of Science.}
+\qa{Média}{Qual é a sua principal contribuição?}
+{Pergunta de abertura habitual.}
+{Três pontos, 30 segundos. (1) Deteção de anomalias baseada em previsão em séries agregadas da GoiEner, algo que nenhum dos 14 estudos revistos abordou. Dizer ``nenhum dos estudos revistos'', e não ``o primeiro de sempre'', porque a GoiEner é pública. (2) Uma comparação de 10 modelos de previsão com ablação de variáveis, deteção de uma fuga de dados e treino repetido com 100 sementes. (3) Um ensemble de 3 em 5 sem rótulos, que mantém os alertas abaixo de 2\% dos dias, muitos deles coincidentes com eventos conhecidos. Não dizer que todos os alertas estão explicados: alguns não estão, e as datas variam entre execuções.}
+{14 estudos; 10 modelos (Naive, Seasonal Naive, Rolling Mean, Ridge, RF, SARIMA, SARIMAX, LSTM v2, N-BEATS v2, Hybrid v2); 0,7--1,4\% de dias assinalados na execução principal.}
 
-%==========================================================
-\section{Data}
-
-\qa{Medium}{You removed 5,850 users (23\%). Does that bias the results?}
-{Selection bias.}
-{Of the 5,850 removed, 5,561 had no usable merged imputed series (which STL needs) and only 289 exceeded 5\% missing data. The bias is probably towards stable, long-lived meters. The retained population is still dominated by households, like the full dataset. An easy check to offer: compare tariff and sector shares of excluded vs retained users.}
-{25,559 $\rightarrow$ 19,709 users; 80.7\% households; 90.8\% tariff p1--p2.}
-
-\qa{Medium}{Why these 3 cities, why 100 users per day, and are 3 cities enough?}
-{Generalisation and arbitrary thresholds.}
-{Two rules: at least 100 active users per day, and no more than 10\% of days below that. Among the cities that qualified, the code picked the one furthest above average consumption, the one furthest below, and the one closest to it. The 100-user threshold is a heuristic; do not claim the ``less than 10\% of variance'' figure was computed unless you can show it. More cities is a direct extension.}
-{Vitoria-Gasteiz, Donostia, Pamplona; Vitoria averages about twice Pamplona's user count (990 vs 476).}
-
-\qa{Low}{Could imputation create or hide anomalies?}
-{Imputed values are smooth by construction.}
-{Only users with at most 5\% missing were kept, so imputed values are a small share, and at city level a few imputed meters carry little weight. But a long imputed stretch could mask a real drop, and imputation also hides collection outages from the city mean. Future: track the share of imputed readings per day and use it as a detector feature.}
-{At most 5\% missing per retained user.}
-
-\qa{Low}{Why k = 3 archetypes when k = 2 had a higher silhouette?}
-{Model selection for clustering.}
-{The scores are nearly equal (0.459 vs 0.452) and both drop sharply at $k \geq 4$. k = 3 separates the irregular, high-kurtosis group that k = 2 merges into the mainstream. The archetypes answer RQ3 and are descriptive; they are not used in the detector. Their natural use is per-archetype forecasting as a path to meter-level detection.}
-{A 10.7\%, B 79.7\%, C 9.6\%; Type C median kurtosis 123; 10,015 users present in all three periods.}
+\qa{Média}{O que faria de diferente se começasse de novo?}
+{Testa a capacidade de reflexão.}
+{Começar pelos dois pontos que resolvem as maiores fraquezas. (1) \emph{Um banco de ensaio com anomalias sintéticas}: injetar picos, quedas e troços planos de tamanho conhecido nas séries de teste, para poder medir a precisão e o recall sem rótulos reais. (2) \emph{Previsões com média sobre as sementes antes da deteção}, para que as datas assinaladas deixem de mudar entre execuções. Deixar o resto para uma continuação: a temperatura como variável de entrada; um caminho por contador ou por arquétipo planeado desde o início; um agregado pela mediana ao lado da média; registar todas as fases do PRISMA.}
+{Explicar bem dois pontos em vez de listar todos.}
 
 %==========================================================
-\section{Forecasting}
+\section{Revisão da literatura}
 
-\qa{High}{Random Forest has a lower average MAPE. Why choose N-BEATS?}
-{The thesis's own table puts Random Forest first (4.45\% vs 4.62\%).}
-{Three arguments. (1) The gap is 0.17 pp, and N-BEATS wins the hardest city and has the best worst case. (2) Robustness: without the history features N-BEATS moves by at most 0.5 pp; Random Forest and Ridge lose 7--14 pp. (3) The strongest point for anomaly detection: Random Forest takes two thirds of its importance from yesterday's value. If yesterday was anomalous, that anomaly flows into today's forecast and can hide or echo the problem. N-BEATS spreads its dependence over calendar features and a 30-day window.}
-{100-seed trimmed mean, cross-city: RF 4.45, N-BEATS 4.62, Ridge 4.96, LSTM 6.52\%. Worst city: N-BEATS 5.20 vs RF 5.42\%. \texttt{lag\_1d} importance: RF 66.0\%, Ridge 62.7\%, N-BEATS 0.9\%.}
+\qa{Média}{Porque não Transformers ou autoencoders profundos, que a literatura usa?}
+{A revisão discute-os, mas o pipeline não usa nenhum.}
+{Tamanho dos dados: cerca de 1 300 dias de treino por cidade, muito pouco para modelos de atenção. A revisão apoia detetores mais simples: Zangrando et al. concluíram que o Isolation Forest, o LOF e o One-Class SVM superam os autoencoders profundos. O N-BEATS é o modelo moderno adequado a poucos dados. Um Transformer poderia ser testado se se juntassem mais cidades ou históricos mais longos.}
+{O Seasonal Naive já atinge 9--12\% de MAPE: as séries são dominadas pela estrutura anual.}
 
-\qa{High}{Your single-run table includes models with data leakage. How did that happen?}
-{Leakage is a serious methodological error; the jury will test how you handled it.}
-{Two features contained the value being forecast (see Section 1). You found it yourself through feature importance, marked those models, excluded them from model selection, and reran Ridge and Random Forest without them in the 100-seed experiment. N-BEATS never used them. Present it as a finding that shows why importance analysis matters.}
-{RF importance 99.7\% on the two leaked features.}
-
-\qa{Medium}{SARIMA reaches 74.85\% MAPE. Was it fairly configured?}
-{A suspiciously bad baseline weakens a comparison.}
-{Concede the handicap: weekly seasonality only (m = 7), because m = 365 was too expensive, and Vitoria's COVID years disturbed the fit. SARIMAX with calendar regressors reaches 3.15\% on Donostia, so the family is not hopeless. The proper fix is Fourier terms for the annual cycle.}
-{SARIMA 74.85 / 12.98 / 14.92\%; SARIMAX 52.99 / 3.15 / 6.23\%.}
-
-\qa{Medium}{Why MAPE? It is unstable for small values.}
-{Metric choice.}
-{MAE, RMSE and sMAPE are reported too, and the ranking is consistent across them. City-level means never approach zero, so MAPE is stable here, and a percentage is easy for operators to read.}
-{N-BEATS Vitoria: MAPE 5.31\%, sMAPE 5.30\%.}
-
-\qa{Medium}{One test window of about 10 months. Is that enough?}
-{Evaluation design.}
-{The split is deliberate: training pre-COVID, validation inside COVID, test after, so the test is a real distribution shift. The 100-seed runs show the accuracy is not a lucky initialisation. But it is one window; rolling-origin backtesting over several windows would be stronger.}
-{Test 13 Aug 2021 -- 5 Jun 2022 (297 / 294 / 276 days); N-BEATS std $\leq$ 0.20 pp across seeds.}
-
-\qa{Low}{Why do LSTM and Hybrid get worse with the engineered features?}
-{Counter-intuitive result.}
-{Redundancy: both already read the raw window, so lag features duplicate information and encourage overfitting. In Hybrid, the residual LSTM receives information already contained in the Seasonal Naive part.}
-{LSTM +2--3 pp, Hybrid +10--14 pp with features.}
+\qa{Baixa}{14 estudos é uma revisão pequena. É mesmo sistemática?}
+{Âmbito e rigor da revisão sistemática.}
+{O protocolo está documentado: PRISMA, 3 bases de dados, duas expressões de pesquisa, critérios de inclusão explícitos (dados de energia, análise de séries temporais, avaliação empírica). O número final pequeno reflete esses critérios. Duas referências fora da revisão (N-BEATS em contadores inteligentes, limiares com ARIMA) estão assinaladas como tal. Admitir que as contagens intermédias da triagem não foram registadas.}
+{345 registos (180 + 165) $\rightarrow$ 14 estudos; Scopus, Semantic Scholar, Web of Science.}
 
 %==========================================================
-\section{Anomaly detection and evidence}
+\section{Dados}
 
-\qa{High}{Without labels, how do you know the flags are real? Isn't matching dates to events afterwards confirmation bias?}
-{The core validity question.}
-{Agree: precision and recall cannot be computed, and the evaluation is descriptive. Give the evidence honestly: in the main run, flags coincide across the three cities and hold at 3/5 and 4/5; validation flags in Vitoria and Donostia fall on Storm Filomena (7 Jan 2021); many test flags fall on holidays. Then the weakness: exact dates change between N-BEATS runs, and some flags have no explanation. Offer the fix that needs no real labels: inject synthetic anomalies of known size and measure what fraction the ensemble finds. GoiEner fault records, if they exist, would give true recall.}
-{Main-run rates 1.0 / 1.4 / 0.7\%; below 2\% in every run.}
+\qa{Média}{Removeu 5 850 utilizadores (23\%). Isso enviesa os resultados?}
+{Enviesamento de seleção.}
+{Dos 5 850 removidos, 5 561 não tinham uma série combinada e imputada utilizável (necessária para o STL) e apenas 289 ultrapassavam 5\% de dados em falta. O enviesamento será provavelmente a favor de contadores estáveis e de longa duração. A população retida continua dominada por habitações, tal como o conjunto completo. Uma verificação simples a propor: comparar as proporções de tarifa e de setor entre utilizadores excluídos e retidos.}
+{25 559 $\rightarrow$ 19 709 utilizadores; 80,7\% habitações; 90,8\% com tarifa p1--p2.}
 
-\qa{High}{December 2021: Omicron or cold weather?}
-{The thesis itself raises this confound.}
-{Say immediately that you cannot separate them without temperature data. The detector clearly reacts to weather (Storm Filomena), which is useful operationally but makes interpretation ambiguous. Add that the cross-city December cluster comes from the main run; retrainings keep December flags for Vitoria but not for every city. Daily temperature as a forecasting input would make weather ``expected'' and leave only unexplained deviations.}
-{Main run: 9 Dec 2021 in Vitoria and Donostia, 20 Dec in Pamplona; residuals mostly positive.}
+\qa{Média}{Porquê estas 3 cidades, porquê 100 utilizadores por dia, e 3 cidades chegam?}
+{Generalização e limiares arbitrários.}
+{Duas regras: pelo menos 100 utilizadores ativos por dia, e no máximo 10\% dos dias abaixo disso. Entre as cidades que cumpriam, o código escolheu a que está mais acima do consumo médio, a que está mais abaixo e a mais próxima da média. O limiar de 100 utilizadores é uma heurística; não afirmar que o valor de ``menos de 10\% da variância'' foi calculado, a não ser que o consiga mostrar. Mais cidades é uma extensão direta.}
+{Vitoria-Gasteiz, Donostia, Pamplona; Vitoria tem, em média, cerca do dobro dos utilizadores de Pamplona (990 vs 476).}
 
-\qa{High}{Is it really a five-detector vote? Z-score never fires, K-Means flags a quarter of days, Isolation Forest and LOF flag identical counts.}
-{A sharp examiner will see the detectors are neither independent nor all active.}
-{Concede it. The rolling z-score is effectively inactive (the thesis notes that a 2-of-4 vote without it gives the same days). Isolation Forest and LOF are strongly correlated. K-Means votes on a quarter of days in the main run and about half in the retrainings. In practice a day is flagged when Isolation Forest and LOF agree and one of the others joins. It works as a conservative filter, but describing it this way is more honest. Improvements: drop or recalibrate K-Means, weight detectors, or give every detector the same contamination.}
-{Main run: K-Means 24--27\%, OC-SVM 8--11\%, IF and LOF 1.1--2.4\%, z-score 0--0.4\%.}
+\qa{Baixa}{A imputação pode criar ou esconder anomalias?}
+{Os valores imputados são suaves por construção.}
+{Só foram mantidos utilizadores com no máximo 5\% em falta, por isso os valores imputados são uma pequena parte e, ao nível da cidade, alguns contadores imputados pesam pouco. Mas um troço longo imputado pode mascarar uma queda real, e a imputação também esconde falhas de recolha na média da cidade. Futuro: acompanhar a proporção diária de leituras imputadas e usá-la como variável do detetor.}
+{No máximo 5\% em falta por utilizador retido.}
 
-\qa{Medium}{Isn't the 3-of-5 threshold just tuned to give a nice rate?}
-{Arbitrary design choice.}
-{It is a choice for operational volume, not tuned on labels (there are none). The sensitivity table shows the alternatives: 2/5 flags 5--8\% of days, too many to review; 4/5 flags zero days in Donostia.}
-{$\geq$2/5: 5.4--7.5\%; $\geq$3/5: 0.7--1.4\%; $\geq$4/5: 0--0.7\%.}
-
-\qa{Medium}{The 2.2\% contamination prior comes from hourly single-meter residuals. Why apply it to daily city aggregates?}
-{Mismatch of scales; listed in your own limitations.}
-{Concede it: city-level daily residuals are much less volatile, and the transfer is not validated. Contamination was then calibrated per city from each city's residual distribution. A sensitivity analysis over contamination values would settle it.}
-{2.2\% of hourly readings beyond 3$\sigma$.}
-
-\qa{Medium}{You call the higher test anomaly rate ``generalisation''. Isn't a low training rate just in-sample fit?}
-{The training-vs-test argument is logically weak.}
-{Agree: the gap is expected, because the model was fit on the training data. The meaningful evidence is whether test flags fall on identifiable events rather than random dates. Reframe it that way.}
-{Training 0.39--0.68\% vs test 0.72--1.43\% (retraining run).}
-
-\qa{Medium}{Only 2 to 4 flagged days per city. Can you draw conclusions from 9 days?}
-{Statistical power.}
-{Correct: these are not performance estimates. The claim is qualitative, and the number itself is what an operator would face: about 3--5 days per city per year.}
-{3 + 4 + 2 = 9 flagged test days in the main run.}
-
-\qa{Low}{Why not use prediction intervals from the forecaster instead of five detectors?}
-{A simpler, principled alternative.}
-{A residual threshold is included (z-score). The multivariate detectors add context such as recent residual volatility: flagged days have 2.0--2.7 times higher 7-day residual std. Quantile or conformal intervals from N-BEATS would be a clean alternative worth testing.}
-{Flagged days: absolute residual 3.5--5.7 times normal.}
+\qa{Baixa}{Porquê k = 3 arquétipos, se k = 2 tinha uma silhueta mais alta?}
+{Seleção do modelo de clustering.}
+{Os valores são quase iguais (0,459 vs 0,452) e ambos caem a pique para $k \geq 4$. Com k = 3 separa-se o grupo irregular, de curtose elevada, que k = 2 junta ao grupo dominante. Os arquétipos respondem à RQ3 e são descritivos; não são usados no detetor. A sua utilização natural é a previsão por arquétipo, como caminho para a deteção ao nível do contador.}
+{A 10,7\%, B 79,7\%, C 9,6\%; curtose mediana do Tipo C 123; 10 015 utilizadores presentes nos três períodos.}
 
 %==========================================================
-\section{Generalisation and practice}
+\section{Previsão}
 
-\qa{Medium}{Would this work for another utility or region?}
-{External validity.}
-{The pipeline is generic, but the evidence comes from one cooperative, mostly households, one tariff, two regions, and national holidays only. It needs at least 100 meters per aggregate and a few years of history. The holiday gap shows in the results: San Sebastián Day (20 January) was flagged in the full-period analysis. Adding regional calendars is a simple fix.}
-{One cooperative; 2014--2022; Basque Country and Navarra.}
+\qa{Alta}{O Random Forest tem um MAPE médio mais baixo. Porquê escolher o N-BEATS?}
+{A própria tabela da tese põe o Random Forest em primeiro (4,45\% vs 4,62\%).}
+{Três argumentos. (1) A diferença é de 0,17 pp, e o N-BEATS ganha na cidade mais difícil e tem o melhor pior caso. (2) Robustez: sem as variáveis de histórico, o N-BEATS mexe no máximo 0,5 pp; o Random Forest e o Ridge perdem 7--14 pp. (3) O argumento mais forte para a deteção de anomalias: o Random Forest tira dois terços da sua importância do valor do dia anterior. Se ontem foi anómalo, essa anomalia passa para a previsão de hoje e pode esconder ou repetir o problema. O N-BEATS distribui a sua dependência pelas variáveis de calendário e por uma janela de 30 dias.}
+{Média aparada com 100 sementes, entre cidades: RF 4,45, N-BEATS 4,62, Ridge 4,96, LSTM 6,52\%. Pior cidade: N-BEATS 5,20 vs RF 5,42\%. Importância do \texttt{lag\_1d}: RF 66,0\%, Ridge 62,7\%, N-BEATS 0,9\%.}
 
-\qa{Medium}{How would GoiEner actually use this?}
-{Practical value.}
-{A daily batch job: aggregate yesterday's readings per city, forecast, compute the residual, vote, and send any flag to an analyst. The analyst checks for a shared cause (weather, holiday, system error). Meter-level faults need the separate per-meter path. Retrain periodically and average seeds for stable flags. Deployment itself was out of scope.}
-{0.7--1.4\% of days $\approx$ 3--5 days per city per year.}
+\qa{Alta}{A tabela com uma única execução inclui modelos com fuga de dados. Como é que isso aconteceu?}
+{A fuga de dados é um erro metodológico grave; o júri vai testar como lidou com ela.}
+{Duas variáveis continham o valor a prever (ver Secção 1). Foi o próprio autor que a encontrou, através da importância das variáveis, marcou esses modelos, excluiu-os da seleção de modelos e voltou a executar o Ridge e o Random Forest sem elas na experiência com 100 sementes. O N-BEATS nunca as usou. Apresentar isto como uma descoberta que mostra porque é que a análise de importância é útil.}
+{Importância no RF: 99,7\% nas duas variáveis com fuga.}
+
+\qa{Média}{O SARIMA chega a 74,85\% de MAPE. Foi configurado de forma justa?}
+{Um modelo de referência suspeitamente mau enfraquece a comparação.}
+{Admitir a desvantagem: só sazonalidade semanal (m = 7), porque m = 365 era demasiado pesado, e os anos de COVID em Vitoria perturbaram o ajuste. O SARIMAX com regressores de calendário chega a 3,15\% em Donostia, por isso a família não é um caso perdido. A correção adequada são termos de Fourier para o ciclo anual.}
+{SARIMA 74,85 / 12,98 / 14,92\%; SARIMAX 52,99 / 3,15 / 6,23\%.}
+
+\qa{Média}{Porquê o MAPE? É instável para valores pequenos.}
+{Escolha da métrica.}
+{Também são reportados o MAE, o RMSE e o sMAPE, e a ordenação é consistente entre eles. As médias ao nível da cidade nunca se aproximam de zero, por isso o MAPE é estável aqui, e uma percentagem é fácil de ler para os operadores.}
+{N-BEATS em Vitoria: MAPE 5,31\%, sMAPE 5,30\%.}
+
+\qa{Média}{Uma única janela de teste de cerca de 10 meses. Chega?}
+{Desenho da avaliação.}
+{A divisão é deliberada: treino antes da COVID, validação durante e teste depois, por isso o teste é uma verdadeira mudança de distribuição. As execuções com 100 sementes mostram que a exatidão não resulta de uma inicialização com sorte. Mas é uma só janela; um rolling-origin backtesting em várias janelas seria mais forte.}
+{Teste de 13 ago 2021 a 5 jun 2022 (297 / 294 / 276 dias); desvio-padrão do N-BEATS $\leq$ 0,20 pp entre sementes.}
+
+\qa{Baixa}{Porque é que o LSTM e o Hybrid pioram com as variáveis construídas?}
+{Resultado contraintuitivo.}
+{Redundância: ambos já leem a janela em bruto, por isso as variáveis de lag duplicam informação e favorecem o sobreajuste. No Hybrid, o LSTM dos resíduos recebe informação que já está contida na parte Seasonal Naive.}
+{LSTM +2--3 pp, Hybrid +10--14 pp com as variáveis.}
 
 %==========================================================
-\section{Rehearse these six first}
+\section{Deteção de anomalias e provas}
+
+\qa{Alta}{Sem rótulos, como sabe que os alertas são reais? Fazer corresponder datas a eventos depois não é enviesamento de confirmação?}
+{A questão central de validade.}
+{Concordar: a precisão e o recall não podem ser calculados, e a avaliação é descritiva. Apresentar as provas com honestidade: na execução principal, os alertas coincidem entre as três cidades e mantêm-se com 3/5 e 4/5; os alertas de validação em Vitoria e Donostia caem na tempestade Filomena (7 jan 2021); muitos alertas de teste caem em feriados. Depois, a fraqueza: as datas exatas mudam entre execuções do N-BEATS, e alguns alertas não têm explicação. Propor a solução que não precisa de rótulos reais: injetar anomalias sintéticas de tamanho conhecido e medir que fração o ensemble encontra. Os registos de avarias da GoiEner, se existirem, dariam o recall verdadeiro.}
+{Taxas na execução principal 1,0 / 1,4 / 0,7\%; abaixo de 2\% em todas as execuções.}
+
+\qa{Alta}{Dezembro de 2021: Ómicron ou frio?}
+{A própria tese levanta esta confusão.}
+{Dizer de imediato que não é possível separá-los sem dados de temperatura. O detetor reage claramente à meteorologia (tempestade Filomena), o que é útil em termos operacionais mas torna a interpretação ambígua. Acrescentar que o conjunto de dezembro em várias cidades vem da execução principal; os retreinos mantêm alertas em dezembro para Vitoria, mas não para todas as cidades. A temperatura diária como variável de entrada da previsão tornaria a meteorologia ``esperada'' e deixaria apenas os desvios sem explicação.}
+{Execução principal: 9 dez 2021 em Vitoria e Donostia, 20 dez em Pamplona; resíduos sobretudo positivos.}
+
+\qa{Alta}{É mesmo uma votação de cinco detetores? O z-score nunca dispara, o K-Means assinala um quarto dos dias, e o Isolation Forest e o LOF assinalam contagens idênticas.}
+{Um examinador atento vai ver que os detetores não são independentes nem estão todos ativos.}
+{Admiti-lo. O rolling z-score está, na prática, inativo (a tese refere que uma votação de 2 em 4 sem ele dá os mesmos dias). O Isolation Forest e o LOF estão fortemente correlacionados. O K-Means vota em um quarto dos dias na execução principal e em cerca de metade nos retreinos. Na prática, um dia é assinalado quando o Isolation Forest e o LOF concordam e mais um detetor se junta. Funciona como um filtro conservador, mas descrevê-lo assim é mais honesto. Melhorias: retirar ou recalibrar o K-Means, ponderar os detetores, ou dar a todos a mesma contaminação.}
+{Execução principal: K-Means 24--27\%, OC-SVM 8--11\%, IF e LOF 1,1--2,4\%, z-score 0--0,4\%.}
+
+\qa{Média}{O limiar de 3 em 5 não foi ajustado só para dar uma taxa bonita?}
+{Escolha de desenho arbitrária.}
+{É uma escolha pelo volume operacional, não ajustada com rótulos (não há). A tabela de sensibilidade mostra as alternativas: 2/5 assinala 5--8\% dos dias, demasiados para rever; 4/5 assinala zero dias em Donostia.}
+{$\geq$2/5: 5,4--7,5\%; $\geq$3/5: 0,7--1,4\%; $\geq$4/5: 0--0,7\%.}
+
+\qa{Média}{A contaminação a priori de 2,2\% vem de resíduos horários de contadores individuais. Porquê aplicá-la a agregados diários das cidades?}
+{Diferença de escalas; consta das suas próprias limitações.}
+{Admiti-lo: os resíduos diários ao nível da cidade são muito menos voláteis, e a transferência não está validada. A contaminação foi depois calibrada por cidade a partir da distribuição dos resíduos de cada uma. Uma análise de sensibilidade sobre vários valores de contaminação resolveria a questão.}
+{2,2\% das leituras horárias para lá de 3$\sigma$.}
+
+\qa{Média}{Chama ``generalização'' à taxa de anomalias mais alta no teste. Uma taxa baixa no treino não é apenas ajuste dentro da amostra?}
+{O argumento de treino vs teste é logicamente fraco.}
+{Concordar: a diferença é esperada, porque o modelo foi ajustado aos dados de treino. A prova com significado é se os alertas de teste caem em eventos identificáveis e não em datas aleatórias. Reformular o argumento dessa forma.}
+{Treino 0,39--0,68\% vs teste 0,72--1,43\% (execução de retreino).}
+
+\qa{Média}{Apenas 2 a 4 dias assinalados por cidade. Pode tirar conclusões de 9 dias?}
+{Potência estatística.}
+{Correto: não são estimativas de desempenho. A afirmação é qualitativa, e o próprio número é o que um operador teria pela frente: cerca de 3--5 dias por cidade por ano.}
+{3 + 4 + 2 = 9 dias de teste assinalados na execução principal.}
+
+\qa{Baixa}{Porque não usar intervalos de previsão do modelo em vez de cinco detetores?}
+{Uma alternativa mais simples e fundamentada.}
+{Um limiar sobre o resíduo está incluído (o z-score). Os detetores multivariados acrescentam contexto, como a volatilidade recente do resíduo: os dias assinalados têm um desvio-padrão do resíduo a 7 dias 2,0--2,7 vezes mais alto. Intervalos de quantile regression ou conformal prediction do N-BEATS seriam uma alternativa limpa que vale a pena testar.}
+{Dias assinalados: resíduo absoluto 3,5--5,7 vezes o normal.}
+
+%==========================================================
+\section{Generalização e prática}
+
+\qa{Média}{Funcionaria para outra empresa de energia ou outra região?}
+{Validade externa.}
+{O pipeline é genérico, mas as provas vêm de uma só cooperativa, sobretudo habitações, uma tarifa, duas regiões, e apenas feriados nacionais. Precisa de pelo menos 100 contadores por agregado e de alguns anos de histórico. A falta dos feriados regionais nota-se nos resultados: o Dia de San Sebastián (20 de janeiro) foi assinalado na análise do período completo. Acrescentar calendários regionais é uma correção simples.}
+{Uma cooperativa; 2014--2022; País Basco e Navarra.}
+
+\qa{Média}{Como é que a GoiEner usaria isto na prática?}
+{Valor prático.}
+{Um processo diário em lote: agregar as leituras do dia anterior por cidade, prever, calcular o resíduo, votar e enviar qualquer alerta a um analista. O analista procura uma causa comum (meteorologia, feriado, erro de sistema). As avarias ao nível do contador precisam do caminho separado por contador. Retreinar periodicamente e fazer a média sobre sementes para ter alertas estáveis. A implementação em produção ficou fora do âmbito.}
+{0,7--1,4\% dos dias $\approx$ 3--5 dias por cidade por ano.}
+
+%==========================================================
+\section{Ensaiar estas seis primeiro}
 \begin{enumerate}[leftmargin=1.4em,itemsep=0.6ex]
-  \item \textbf{City vs single meters:} ``A deliberate trade-off. The city level catches shared deviations; single-meter faults need per-meter forecasts, which is the next step.''
-  \item \textbf{No labels:} ``The evaluation is descriptive. Synthetic anomaly injection would give precision and recall without real labels.''
-  \item \textbf{N-BEATS vs Random Forest:} ``0.17 pp apart, but Random Forest leans on yesterday's value, so an anomaly contaminates its own next forecast.''
-  \item \textbf{Omicron vs cold:} ``I cannot separate them without temperature; that is the first input I would add.''
-  \item \textbf{Five votes?:} ``In practice it is Isolation Forest and LOF agreeing plus one more; still a useful conservative filter.''
-  \item \textbf{1.0\% vs 1.43\%:} ``Separate N-BEATS runs: the rate is stable, the exact dates are not. I would average forecasts over seeds before detection.''
+  \item \textbf{Cidade vs contadores individuais:} ``Um compromisso deliberado. O nível da cidade apanha desvios partilhados; as avarias de um único contador precisam de previsões por contador, que são o próximo passo.''
+  \item \textbf{Sem rótulos:} ``A avaliação é descritiva. A injeção de anomalias sintéticas daria a precisão e o recall sem rótulos reais.''
+  \item \textbf{N-BEATS vs Random Forest:} ``Estão a 0,17 pp, mas o Random Forest apoia-se no valor do dia anterior, por isso uma anomalia contamina a sua própria previsão seguinte.''
+  \item \textbf{Ómicron vs frio:} ``Não consigo separá-los sem a temperatura; é a primeira variável que acrescentaria.''
+  \item \textbf{Cinco votos?:} ``Na prática, é o Isolation Forest e o LOF a concordar mais um; continua a ser um filtro conservador útil.''
+  \item \textbf{1,0\% vs 1,43\%:} ``São execuções separadas do N-BEATS: a taxa é estável, as datas exatas não. Faria a média das previsões sobre as sementes antes da deteção.''
 \end{enumerate}
 
 \end{document}
