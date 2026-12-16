@@ -20,208 +20,250 @@
 \titleformat{\subsection}{\normalsize\bfseries\color{forest}}{}{0em}{}
 \titlespacing*{\subsection}{0pt}{1.4ex}{0.4ex}
 
-% \qa{nível}{pergunta}{porque perguntam}{como responder}{números}
+% \qa{nível}{pergunta}{porque perguntam}{resposta de 20-30 s}{números}
 \newcommand{\qa}[5]{%
   \subsection{\textcolor{amber}{[#1]}\ #2}
-  {\color{muted}\textbf{Porque perguntam.} #3}\par
-  \textbf{Como responder.} #4\par
+  {\color{muted}\small\textbf{Porque perguntam.} #3}\par
+  \textbf{Resposta (20--30 s).} #4\par
   \colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small\textbf{Ter à mão:} #5}}\par\medskip}
 
 \begin{document}
 
-{\color{forest}\LARGE\bfseries Preparação da defesa: perguntas prováveis e como responder}\par
+{\color{forest}\LARGE\bfseries Preparação da defesa: perguntas prováveis e respostas curtas}\par
 \vspace{0.4ex}
 {\color{muted}Pattern Detection in Energy Consumption \textperiodcentered{} Gonçalo Casaleiro Pereira Tomás Rosa \textperiodcentered{} Mestrado em Ciência de Dados, Iscte}
 
 \vspace{1ex}
-Cada pergunta tem uma etiqueta com a sua probabilidade: \textcolor{amber}{\textbf{[Alta]}}, \textcolor{amber}{\textbf{[Média]}} ou \textcolor{amber}{\textbf{[Baixa]}}. Os números vêm da tese e foram verificados no código e nos ficheiros em \texttt{results/}. Quando os dois não coincidem, este documento indica-o.
+Cada pergunta tem uma etiqueta com a sua probabilidade: \textcolor{amber}{\textbf{[Alta]}}, \textcolor{amber}{\textbf{[Média]}} ou \textcolor{amber}{\textbf{[Baixa]}}. Cada resposta está escrita para ser dita em 20 a 30 segundos (cerca de 60 palavras). Os números de apoio estão na caixa verde: não é preciso dizê-los todos, só tê-los presentes se o júri insistir. A versão com explicações completas está em \texttt{Defense\_QA\_detalhado.pdf}.
 
 \section*{Como responder a qualquer pergunta difícil}
 \begin{enumerate}[leftmargin=1.4em,itemsep=0.2ex]
-  \item \textbf{Concordar com o que é verdade.} Se o ponto é uma limitação real, dizê-lo na primeira frase.
-  \item \textbf{Dar a razão.} Explicar porque se fez aquela escolha na altura (tamanho dos dados, capacidade de computação, ausência de rótulos).
-  \item \textbf{Apontar para as provas.} Indicar a tabela ou a análise que sustenta a resposta.
-  \item \textbf{Dizer o que se faria a seguir.} Terminar com um próximo passo concreto e credível.
+  \item \textbf{Concordar com o que é verdade}, na primeira frase.
+  \item \textbf{Dar a razão} da escolha.
+  \item \textbf{Terminar com o próximo passo} concreto.
 \end{enumerate}
-Manter cada resposta abaixo de cerca de um minuto. Se não souber, dizê-lo e explicar como descobriria.
+Se não souber: ``Não sei responder com certeza; para o confirmar, faria X.'' Se o júri quiser mais detalhe, ele pergunta.
 
 %==========================================================
 \section{Erros no documento entregue}
-Saber isto antes de entrar. Se algum surgir, corrigir com simplicidade; não o defender.
+Se algum surgir, corrigir com simplicidade; não o defender.
 
 \qa{Alta}{Taxa de anomalias no teste em Vitoria-Gasteiz: 1,0\% ou 1,43\%?}
-{A tabela principal de anomalias dá 1,0\% (9, 10 e 13 de dezembro de 2021). As tabelas de validação vs teste e de treino vs teste dão 1,43\%, com datas diferentes.}
-{Há três execuções separadas do N-BEATS: a execução principal e dois retreinos. A \emph{taxa} de alertas é estável: abaixo de 2\% em todas as execuções e em todas as cidades. As \emph{datas} exatas não são. O conjunto simultâneo de 9 de dezembro nas várias cidades só aparece na execução principal. Nos retreinos, os alertas de teste de Pamplona são 25 set e 1 nov num deles, e 1 nov e 2 jan no outro. Dizer: ``A taxa é robusta, mas as datas dependem da execução do treino. É uma limitação. Em produção, faria a média das previsões das 100 execuções com sementes diferentes que já tenho antes de calcular os resíduos, para que as datas não dependam de uma única inicialização.'' Não afirmar que as execuções dão conclusões idênticas.}
-{Execução principal: Vitoria 9, 10, 13 dez; Donostia 9 dez, 16 dez, 7 jan, 24 jan (a tabela da tese só lista 3 destas 4); Pamplona 20, 25 dez. Retreino: Vitoria 6 dez, 20 dez, 2 jan, 2 mai; Donostia 24 jan, 1 fev; Pamplona 25 set, 1 nov. O K-Means assinala 24--27\% dos dias na execução principal e 43--61\% nos retreinos.}
+{Tabelas diferentes da tese dão taxas e datas diferentes.}
+{São execuções diferentes do N-BEATS: a principal e dois retreinos. A taxa é estável, abaixo de 2\% em todas as execuções e cidades, mas as datas exatas mudam. É uma limitação. Em produção, faria a média das previsões das 100 sementes antes de calcular os resíduos, para que as datas não dependam de uma única inicialização.}
+{Principal: Vitoria 9, 10, 13 dez; Donostia 9 dez, 16 dez, 7 jan, 24 jan (a tese só lista 3); Pamplona 20, 25 dez. Retreino: Pamplona 25 set e 1 nov. Não dizer que as execuções dão conclusões idênticas.}
 
 \qa{Alta}{O que é exatamente o \texttt{avg\_kwh}, e qual era o alvo por utilizador?}
-{Valores à volta de 0,3 são descritos como ``kWh médios por dia'', o que é implausivelmente baixo para uma habitação. O alvo por utilizador teve um MAPE de 38,95\% em Vitoria.}
-{O código faz a média das leituras horárias de cada utilizador ao longo do dia e depois a média entre utilizadores. Portanto, o \texttt{avg\_kwh} é o consumo médio \emph{horário} por contador: 0,3 kWh/h corresponde a cerca de 7 kWh por contador por dia, o que é plausível. O notebook de previsão constrói \texttt{avg\_kwh\_per\_user = avg\_kwh / n\_users}, ou seja, divide uma média pelo número de utilizadores uma segunda vez (valores à volta de 0,0003). Isso explica o MAPE enorme. Dizer: ``A variante por utilizador era uma dupla normalização, por isso essa comparação não tinha significado e a explicação que dou na tese está errada. A escolha do \texttt{avg\_kwh} continua correta: já é por contador, o que elimina o efeito do tamanho da cidade e do crescimento do número de contadores.''}
-{Comparação dos alvos tal como impressa: avg\_kwh 5,31 / 3,38 / 4,42\% vs por utilizador 38,95 / 19,50 / 5,78\% de MAPE.}
+{0,3 ``kWh por dia'' parece baixo; o alvo por utilizador teve 38,95\% de MAPE.}
+{O \texttt{avg\_kwh} é o consumo médio horário por contador: 0,3 kWh/h dá cerca de 7 kWh por dia, o que é plausível. A variante por utilizador dividia essa média outra vez pelo número de utilizadores. Era uma dupla normalização, por isso esse MAPE não tem significado e a explicação na tese está errada. A escolha do \texttt{avg\_kwh} mantém-se, porque já elimina o efeito do tamanho da cidade.}
+{MAPE: avg\_kwh 5,31 / 3,38 / 4,42\% vs por utilizador 38,95 / 19,50 / 5,78\%.}
 
 \qa{Média}{``Um agregado municipal de mais de 15 000 contadores''}
-{O capítulo de Resultados diz que uma cidade agrega mais de 15 000 contadores, mas todo o conjunto de dados limpo tem 19 709 utilizadores, espalhados por muitos municípios.}
-{Está errado por um fator de cerca de dez: nenhuma cidade ultrapassa alguma vez 1 621 utilizadores ativos. Dizer: ``Essa frase está errada; cada cidade agrega aproximadamente 500 a 1 600 contadores.'' O argumento de fundo mantém-se: um contador representa cerca de 0,1\% do total de uma cidade.}
-{Utilizadores no período de teste: Vitoria 1 143--1 361; Donostia 1 334--1 559; Pamplona 545--721. Média no período completo: 990 / 1 055 / 476.}
+{Todo o conjunto limpo tem 19 709 utilizadores, espalhados por 88 municípios.}
+{Essa frase está errada: cada cidade agrega entre cerca de 500 e 1 600 contadores. O argumento mantém-se, porque um contador continua a ser cerca de 0,1\% do total da cidade.}
+{Teste: Vitoria 1 143--1 361; Donostia 1 334--1 559; Pamplona 545--721. Máximo de sempre: 1 621.}
 
 \qa{Média}{A fuga de dados: o que é que vazou exatamente?}
-{A tese chama ao \texttt{zscore\_municipality} um z-score entre municípios; o código calcula outra coisa.}
-{As duas variáveis com fuga contêm o valor que está a ser previsto. O \texttt{pct\_rank\_global} é a posição de hoje entre as cidades. No notebook de previsão, o \texttt{zscore\_municipality} é o valor de hoje padronizado pela média e desvio-padrão passados da própria cidade, e não um score entre municípios. Em qualquer dos casos, são funções de $y_t$, e é por isso que o Random Forest pôs 99,7\% das suas divisões nelas. Todas as outras variáveis estão limpas: cada lag e estatística móvel usa dados até $t-1$, e o \texttt{roll7\_ratio}, o \texttt{wow\_change} e o \texttt{dod\_change} são construídos a partir do \texttt{lag\_1d} e de lags mais antigos.}
-{Impurity importance no RF: 0,515 + 0,485 nas duas variáveis com fuga. Os modelos sem fuga foram executados de novo na experiência com 100 sementes.}
+{A tese descreve o \texttt{zscore\_municipality} de forma diferente do código.}
+{Duas variáveis continham o valor a prever. O \texttt{pct\_rank\_global} é a posição da cidade entre os 88 municípios no próprio dia, e o \texttt{zscore\_municipality} é o consumo de hoje padronizado pela média passada da cidade. A tese descreve-o como comparação entre municípios, mas o código faz outra coisa. Em ambos os casos dependem de $y_t$. As restantes variáveis usam só dados até $t-1$.}
+{Impurity importance no RF: 0,515 + 0,485 nas duas variáveis.}
 
 \qa{Baixa}{Pequenos deslizes}
 {Um leitor atento pode reparar neles.}
-{Reconhecer cada um numa frase. (1) A legenda da importância das variáveis ainda diz ``**** marks values pending computation''; os valores são finais (em \texttt{results/feature\_importance\_top3/}). (2) A tese dá 66,6\% para o \texttt{lag\_1d} do Random Forest; o ficheiro diz 66,0\%. (3) O ``bootstrap'' são 100 execuções de treino com as sementes 0--99; não há reamostragem dos dados. Chamar-lhe ``treino repetido com 100 sementes''. (4) As contagens PRISMA $\approx 60$ e $\approx 30$ foram estimadas, não registadas; os 345 registos e os 14 estudos incluídos são exatos. (5) Utilizadores removidos: 25 559 $-$ 19 709 = 5 850, dos quais 5 561 sem série combinada utilizável (25 559 $-$ 19 998) e 289 com mais de 5\% de dados em falta (19 998 $-$ 19 709). Confirmar que a apresentação e a tese dão esta divisão, e não um único valor de ``5 500''.}
-{Levar estes cinco pontos numa lista de errata, em papel, uma linha cada.}
+{Uma frase e seguir em frente: ``Tem razão, é um erro de redação; o valor correto é este.''}
+{(1) Legenda ``**** pending computation'': os valores são finais. (2) \texttt{lag\_1d} do RF: 66,0\%, não 66,6\%. (3) ``Bootstrap'' = treino repetido com 100 sementes, sem reamostragem. (4) Contagens PRISMA $\approx 60$ e $\approx 30$ estimadas; 345 e 14 exatas. (5) Removidos 5 850 = 5 561 sem série + 289 com mais de 5\% em falta.}
 
 %==========================================================
 \section{Âmbito e contribuição}
 
-\qa{Alta}{A motivação são erros de faturação em contadores individuais, mas deteta anomalias nos totais das cidades. O método não falha o problema que motivou o trabalho?}
+\qa{Alta}{A motivação são erros em contadores individuais, mas deteta anomalias nos totais das cidades. O método não falha o problema que motivou o trabalho?}
 {É a maior distância entre a introdução e os resultados.}
-{Concordar primeiro: a maioria das avarias de um único contador é invisível ao nível da cidade. Apresentar a razão como uma opção de desenho, não como um resultado testado. A previsão por contador nunca foi executada. Os dias de um único contador são dominados por eventos pontuais (férias, um eletrodoméstico avariado), e seriam cerca de 20 000 modelos. Não dizer que as séries são curtas: os utilizadores retidos têm pelo menos um ano de dados. O que o nível da cidade apanha são desvios \emph{partilhados}: meteorologia (tempestade Filomena), restrições, feriados, ou um erro que afete muitos contadores ao mesmo tempo, como uma atualização de firmware ou de escala mal feita. \emph{Não} apanha uma falha na recolha de dados. O \texttt{avg\_kwh} é a média dos contadores que reportaram, e os dados foram imputados, por isso os contadores em falta baixam o \texttt{n\_users} mas não a média. Depois, a ponte, dita com cuidado. Os alertas da cidade caem em dias em que todos se desviam, por isso ordenar os contadores pelo resíduo bruto nesses dias encontraria sobretudo habitações grandes com aquecimento. A versão útil subtrai o desvio da cidade ao de cada contador e procura, todos os dias, contadores que se movem ao contrário da cidade ou muito para além dela. Isso exige previsões por contador, o que é trabalho futuro.}
-{Um contador $\approx$ 0,1\% de uma cidade com 1 000 contadores, muito abaixo do erro de 4--5\% do N-BEATS. Mas a média não é robusta: um contador que dispare para 100 vezes o normal move a média da cidade em cerca de 10\%. Um agregado pela mediana eliminaria esse risco.}
+{Tem razão: a avaria de um só contador é cerca de 0,1\% da média da cidade e fica escondida no erro normal de 5\%. Foi uma escolha de desenho: um contador sozinho tem muitos desvios normais, como férias, e seriam 20 000 modelos. O nível da cidade apanha desvios partilhados, como meteorologia, feriados ou um erro de sistema. O passo seguinte é comparar cada contador com o desvio da cidade, o que exige previsões por contador.}
+{Não dizer que as séries são curtas (todos têm pelo menos um ano). Não apanha falhas de recolha: a média é dos que reportaram. Ordenar contadores pelo resíduo bruto apanharia casas grandes com aquecimento.}
 
 \qa{Média}{Qual é a sua principal contribuição?}
 {Pergunta de abertura habitual.}
-{Três pontos, 30 segundos. (1) Deteção de anomalias baseada em previsão em séries agregadas da GoiEner, algo que nenhum dos 14 estudos revistos abordou. Dizer ``nenhum dos estudos revistos'', e não ``o primeiro de sempre'', porque a GoiEner é pública. (2) Uma comparação de 10 modelos de previsão com ablação de variáveis, deteção de uma fuga de dados e treino repetido com 100 sementes. (3) Um ensemble de 3 em 5 sem rótulos, que mantém os alertas abaixo de 2\% dos dias, muitos deles coincidentes com eventos conhecidos. Não dizer que todos os alertas estão explicados: alguns não estão, e as datas variam entre execuções.}
-{14 estudos; 10 modelos (Naive, Seasonal Naive, Rolling Mean, Ridge, RF, SARIMA, SARIMAX, LSTM v2, N-BEATS v2, Hybrid v2); 0,7--1,4\% de dias assinalados na execução principal.}
+{Três pontos. Primeiro, deteção de anomalias baseada em previsão sobre agregados da GoiEner, que nenhum dos 14 estudos revistos fez. Segundo, uma comparação de 10 modelos, com ablação de variáveis, deteção de uma fuga de dados e 100 sementes. Terceiro, um ensemble de 3 em 5 sem rótulos que assinala menos de 2\% dos dias, vários deles ligados a eventos conhecidos.}
+{Dizer ``nenhum dos estudos revistos'', não ``o primeiro de sempre''. Não dizer que todos os alertas estão explicados.}
 
 \qa{Média}{O que faria de diferente se começasse de novo?}
 {Testa a capacidade de reflexão.}
-{Começar pelos dois pontos que resolvem as maiores fraquezas. (1) \emph{Um banco de ensaio com anomalias sintéticas}: injetar picos, quedas e troços planos de tamanho conhecido nas séries de teste, para poder medir a precisão e o recall sem rótulos reais. (2) \emph{Previsões com média sobre as sementes antes da deteção}, para que as datas assinaladas deixem de mudar entre execuções. Deixar o resto para uma continuação: a temperatura como variável de entrada; um caminho por contador ou por arquétipo planeado desde o início; um agregado pela mediana ao lado da média; registar todas as fases do PRISMA.}
-{Explicar bem dois pontos em vez de listar todos.}
+{Duas coisas. Um banco de ensaio com anomalias sintéticas injetadas, para medir a precision e o recall sem rótulos. E fazer a média das previsões sobre as sementes antes da deteção, para as datas assinaladas não mudarem entre execuções. A seguir, acrescentaria a temperatura como variável.}
+{Outros: previsão por contador ou por arquétipo; agregado pela mediana; registar todas as fases do PRISMA.}
 
 %==========================================================
 \section{Revisão da literatura}
 
 \qa{Média}{Porque não Transformers ou autoencoders profundos, que a literatura usa?}
 {A revisão discute-os, mas o pipeline não usa nenhum.}
-{Tamanho dos dados: cerca de 1 300 dias de treino por cidade, muito pouco para modelos de atenção. A revisão apoia detetores mais simples: Zangrando et al. concluíram que o Isolation Forest, o LOF e o One-Class SVM superam os autoencoders profundos. O N-BEATS é o modelo moderno adequado a poucos dados. Um Transformer poderia ser testado se se juntassem mais cidades ou históricos mais longos.}
+{Por causa do tamanho dos dados: cerca de 1 300 dias de treino por cidade é pouco para modelos de atenção. A própria revisão apoia detetores simples: Zangrando et al. mostram que o Isolation Forest, o LOF e o One-Class SVM superam autoencoders profundos. O N-BEATS é o modelo moderno adequado a poucos dados. Com mais cidades, testaria um Transformer.}
 {O Seasonal Naive já atinge 9--12\% de MAPE: as séries são dominadas pela estrutura anual.}
 
 \qa{Baixa}{14 estudos é uma revisão pequena. É mesmo sistemática?}
-{Âmbito e rigor da revisão sistemática.}
-{O protocolo está documentado: PRISMA, 3 bases de dados, duas expressões de pesquisa, critérios de inclusão explícitos (dados de energia, análise de séries temporais, avaliação empírica). O número final pequeno reflete esses critérios. Duas referências fora da revisão (N-BEATS em contadores inteligentes, limiares com ARIMA) estão assinaladas como tal. Admitir que as contagens intermédias da triagem não foram registadas.}
-{345 registos (180 + 165) $\rightarrow$ 14 estudos; Scopus, Semantic Scholar, Web of Science.}
+{Âmbito e rigor da revisão.}
+{O protocolo segue o PRISMA, em três bases de dados, com critérios de inclusão explícitos. O número final é pequeno por causa desses critérios: 345 registos deram 14 estudos. Admito que as contagens intermédias da triagem não foram registadas.}
+{Scopus, Semantic Scholar, Web of Science; 180 + 165 registos.}
 
 %==========================================================
 \section{Dados}
 
 \qa{Média}{Removeu 5 850 utilizadores (23\%). Isso enviesa os resultados?}
 {Enviesamento de seleção.}
-{Dos 5 850 removidos, 5 561 não tinham uma série combinada e imputada utilizável (necessária para o STL) e apenas 289 ultrapassavam 5\% de dados em falta. O enviesamento será provavelmente a favor de contadores estáveis e de longa duração. A população retida continua dominada por habitações, tal como o conjunto completo. Uma verificação simples a propor: comparar as proporções de tarifa e de setor entre utilizadores excluídos e retidos.}
+{Dos 5 850, 5 561 não tinham uma série utilizável para o STL e só 289 tinham mais de 5\% em falta. Pode haver um viés a favor de contadores estáveis e antigos, mas a população retida continua dominada por habitações, como o conjunto completo. Uma verificação simples seria comparar tarifas e setores entre excluídos e retidos.}
 {25 559 $\rightarrow$ 19 709 utilizadores; 80,7\% habitações; 90,8\% com tarifa p1--p2.}
 
-\qa{Média}{Porquê estas 3 cidades, porquê 100 utilizadores por dia, e 3 cidades chegam?}
+\qa{Média}{Porquê estas 3 cidades e porquê 100 utilizadores por dia?}
 {Generalização e limiares arbitrários.}
-{Duas regras: pelo menos 100 utilizadores ativos por dia, e no máximo 10\% dos dias abaixo disso. Entre as cidades que cumpriam, o código escolheu a que está mais acima do consumo médio, a que está mais abaixo e a mais próxima da média. O limiar de 100 utilizadores é uma heurística; não afirmar que o valor de ``menos de 10\% da variância'' foi calculado, a não ser que o consiga mostrar. Mais cidades é uma extensão direta.}
-{Vitoria-Gasteiz, Donostia, Pamplona; Vitoria tem, em média, cerca do dobro dos utilizadores de Pamplona (990 vs 476).}
+{Exigi pelo menos 100 utilizadores ativos em 90\% dos dias, para ter um sinal coletivo estável. Entre as cidades que cumpriam, escolhi a de consumo mais alto, a mais baixa e a mais próxima da média. O limiar de 100 é uma heurística. Juntar mais cidades é uma extensão direta.}
+{Não dizer que se calculou ``menos de 10\% da variância''. Utilizadores médios: Vitoria 990, Donostia 1 055, Pamplona 476.}
 
 \qa{Baixa}{A imputação pode criar ou esconder anomalias?}
 {Os valores imputados são suaves por construção.}
-{Só foram mantidos utilizadores com no máximo 5\% em falta, por isso os valores imputados são uma pequena parte e, ao nível da cidade, alguns contadores imputados pesam pouco. Mas um troço longo imputado pode mascarar uma queda real, e a imputação também esconde falhas de recolha na média da cidade. Futuro: acompanhar a proporção diária de leituras imputadas e usá-la como variável do detetor.}
+{Só mantive utilizadores com até 5\% em falta, por isso os valores imputados são poucos e, na cidade, pesam pouco. Mas um troço longo imputado pode esconder uma queda real, e a imputação também esconde falhas de recolha. Como melhoria, usaria a proporção diária de leituras imputadas como variável do detetor.}
 {No máximo 5\% em falta por utilizador retido.}
 
 \qa{Baixa}{Porquê k = 3 arquétipos, se k = 2 tinha uma silhueta mais alta?}
 {Seleção do modelo de clustering.}
-{Os valores são quase iguais (0,459 vs 0,452) e ambos caem a pique para $k \geq 4$. Com k = 3 separa-se o grupo irregular, de curtose elevada, que k = 2 junta ao grupo dominante. Os arquétipos respondem à RQ3 e são descritivos; não são usados no detetor. A sua utilização natural é a previsão por arquétipo, como caminho para a deteção ao nível do contador.}
-{A 10,7\%, B 79,7\%, C 9,6\%; curtose mediana do Tipo C 123; 10 015 utilizadores presentes nos três períodos.}
+{As silhuetas são quase iguais, 0,459 e 0,452, e ambas caem a pique a partir de k = 4. Com k = 3 separo o grupo irregular, de curtose muito alta, que k = 2 junta ao grupo principal. Os arquétipos são descritivos e respondem à RQ3; não entram no detetor.}
+{A 10,7\%, B 79,7\%, C 9,6\%. Só 10 015 utilizadores (51\%), os presentes nos três períodos da COVID, porque o clustering usa médias entre períodos.}
 
 %==========================================================
 \section{Previsão}
 
 \qa{Alta}{O Random Forest tem um MAPE médio mais baixo. Porquê escolher o N-BEATS?}
-{A própria tabela da tese põe o Random Forest em primeiro (4,45\% vs 4,62\%).}
-{Três argumentos. (1) A diferença é de 0,17 pp, e o N-BEATS ganha na cidade mais difícil e tem o melhor pior caso. (2) Robustez: sem as variáveis de histórico, o N-BEATS mexe no máximo 0,5 pp; o Random Forest e o Ridge perdem 7--14 pp. (3) O argumento mais forte para a deteção de anomalias: o Random Forest tira dois terços da sua importância do valor do dia anterior. Se ontem foi anómalo, essa anomalia passa para a previsão de hoje e pode esconder ou repetir o problema. O N-BEATS distribui a sua dependência pelas variáveis de calendário e por uma janela de 30 dias.}
-{Média aparada com 100 sementes, entre cidades: RF 4,45, N-BEATS 4,62, Ridge 4,96, LSTM 6,52\%. Pior cidade: N-BEATS 5,20 vs RF 5,42\%. Importância do \texttt{lag\_1d}: RF 66,0\%, Ridge 62,7\%, N-BEATS 0,9\%.}
+{A própria tabela da tese põe o Random Forest em primeiro.}
+{A diferença é de 0,17 pp e o N-BEATS tem o melhor pior caso. Também é mais robusto: sem as variáveis de histórico mexe no máximo 0,5 pp, enquanto o Random Forest perde 7 a 14. E o ponto principal para a deteção: o Random Forest apoia-se dois terços no valor de ontem, por isso uma anomalia passa para a previsão seguinte e pode escondê-la.}
+{100 sementes: RF 4,45, N-BEATS 4,62, Ridge 4,96, LSTM 6,52\%. Pior cidade: N-BEATS 5,20 vs RF 5,42\%. \texttt{lag\_1d}: RF 66,0\%, N-BEATS 0,9\%.}
 
 \qa{Alta}{A tabela com uma única execução inclui modelos com fuga de dados. Como é que isso aconteceu?}
-{A fuga de dados é um erro metodológico grave; o júri vai testar como lidou com ela.}
-{Duas variáveis continham o valor a prever (ver Secção 1). Foi o próprio autor que a encontrou, através da importância das variáveis, marcou esses modelos, excluiu-os da seleção de modelos e voltou a executar o Ridge e o Random Forest sem elas na experiência com 100 sementes. O N-BEATS nunca as usou. Apresentar isto como uma descoberta que mostra porque é que a análise de importância é útil.}
-{Importância no RF: 99,7\% nas duas variáveis com fuga.}
+{O júri vai testar como lidou com um erro metodológico grave.}
+{Fui eu que a encontrei, ao ver que duas variáveis tinham 99,7\% da importância do Random Forest. Marquei esses resultados, excluí-os da seleção de modelos e voltei a treinar o Ridge e o Random Forest sem elas, com 100 sementes. O N-BEATS nunca as usou. Mostra porque é que a análise de importância é útil.}
+{RF: 0,515 + 0,485 de importância nas duas variáveis com fuga.}
 
 \qa{Média}{O SARIMA chega a 74,85\% de MAPE. Foi configurado de forma justa?}
-{Um modelo de referência suspeitamente mau enfraquece a comparação.}
-{Admitir a desvantagem: só sazonalidade semanal (m = 7), porque m = 365 era demasiado pesado, e os anos de COVID em Vitoria perturbaram o ajuste. O SARIMAX com regressores de calendário chega a 3,15\% em Donostia, por isso a família não é um caso perdido. A correção adequada são termos de Fourier para o ciclo anual.}
+{Um modelo de referência muito mau enfraquece a comparação.}
+{Admito duas desvantagens. Só tem sazonalidade semanal, porque a anual era pesada demais. E previu os cerca de 300 dias de teste de uma vez, sem atualização, enquanto o N-BEATS prevê um dia à frente. O SARIMAX chega a 3,15\% em Donostia, por isso a família não é um caso perdido. Corrigiria com termos de Fourier e atualização diária.}
 {SARIMA 74,85 / 12,98 / 14,92\%; SARIMAX 52,99 / 3,15 / 6,23\%.}
+
+\qa{Média}{Todos os modelos foram avaliados nas mesmas condições de previsão?}
+{Quem conhece previsão vai perguntar se a comparação é justa.}
+{Não todos. O N-BEATS, o LSTM, o Hybrid, o Ridge e o Random Forest preveem um dia à frente. O Naive e o Rolling Mean dão um valor constante e o SARIMA prevê o teste inteiro de uma vez, por isso os erros deles estão inflacionados. Não muda a conclusão, porque o concorrente real, o Random Forest, foi avaliado nas mesmas condições que o N-BEATS.}
+{Correção: Naive como valor de ontem; SARIMA atualizado diariamente.}
+
+\qa{Baixa}{Como é que o N-BEATS sabe que o dia a prever é feriado?}
+{Detalhe de arquitetura; só se vê no código.}
+{No código, o N-BEATS lê as variáveis de calendário do dia anterior, não do dia a prever: ao prever um feriado, vê que ontem não foi feriado. O LSTM v2 faz isto bem. É uma correção simples e seria a primeira que faria, mas não invalida os resultados: o N-BEATS continua a 0,17 pp do Random Forest.}
+{\texttt{x[:, -1, 1:]}, ou seja, variáveis lidas em $t-1$; \texttt{SEQ\_LENGTH = 30}.}
 
 \qa{Média}{Porquê o MAPE? É instável para valores pequenos.}
 {Escolha da métrica.}
-{Também são reportados o MAE, o RMSE e o sMAPE, e a ordenação é consistente entre eles. As médias ao nível da cidade nunca se aproximam de zero, por isso o MAPE é estável aqui, e uma percentagem é fácil de ler para os operadores.}
-{N-BEATS em Vitoria: MAPE 5,31\%, sMAPE 5,30\%.}
+{Reporto também o MAE, o RMSE e o sMAPE, e a ordenação dos modelos é a mesma. As médias das cidades nunca se aproximam de zero, por isso o MAPE é estável aqui, e o sMAPE quase igual ao MAPE confirma-o. E uma percentagem é fácil de ler para quem opera.}
+{N-BEATS em Vitoria: MAE 0,0154; RMSE 0,0207; MAPE 5,31\%; sMAPE 5,30\%.}
 
 \qa{Média}{Uma única janela de teste de cerca de 10 meses. Chega?}
 {Desenho da avaliação.}
-{A divisão é deliberada: treino antes da COVID, validação durante e teste depois, por isso o teste é uma verdadeira mudança de distribuição. As execuções com 100 sementes mostram que a exatidão não resulta de uma inicialização com sorte. Mas é uma só janela; um rolling-origin backtesting em várias janelas seria mais forte.}
-{Teste de 13 ago 2021 a 5 jun 2022 (297 / 294 / 276 dias); desvio-padrão do N-BEATS $\leq$ 0,20 pp entre sementes.}
+{A divisão é deliberada: treino antes da COVID, validação durante e teste depois, por isso o teste é uma mudança real de distribuição. As 100 sementes mostram que o resultado não é sorte de inicialização. Mas é uma só janela; um rolling-origin backtesting em várias janelas seria mais forte.}
+{Teste de 13 ago 2021 a 5 jun 2022; desvio-padrão do N-BEATS $\leq$ 0,20 pp entre sementes.}
 
 \qa{Baixa}{Porque é que o LSTM e o Hybrid pioram com as variáveis construídas?}
 {Resultado contraintuitivo.}
-{Redundância: ambos já leem a janela em bruto, por isso as variáveis de lag duplicam informação e favorecem o sobreajuste. No Hybrid, o LSTM dos resíduos recebe informação que já está contida na parte Seasonal Naive.}
+{Redundância: os dois já leem a janela de 30 dias em bruto, por isso os lags duplicam informação e favorecem o sobreajuste. No Hybrid, o LSTM dos resíduos recebe informação que a parte Seasonal Naive já contém.}
 {LSTM +2--3 pp, Hybrid +10--14 pp com as variáveis.}
 
 %==========================================================
 \section{Deteção de anomalias e provas}
 
-\qa{Alta}{Sem rótulos, como sabe que os alertas são reais? Fazer corresponder datas a eventos depois não é enviesamento de confirmação?}
+\qa{Alta}{Sem rótulos, como sabe que os alertas são reais? Não é enviesamento de confirmação?}
 {A questão central de validade.}
-{Concordar: a precisão e o recall não podem ser calculados, e a avaliação é descritiva. Apresentar as provas com honestidade: na execução principal, os alertas coincidem entre as três cidades e mantêm-se com 3/5 e 4/5; os alertas de validação em Vitoria e Donostia caem na tempestade Filomena (7 jan 2021); muitos alertas de teste caem em feriados. Depois, a fraqueza: as datas exatas mudam entre execuções do N-BEATS, e alguns alertas não têm explicação. Propor a solução que não precisa de rótulos reais: injetar anomalias sintéticas de tamanho conhecido e medir que fração o ensemble encontra. Os registos de avarias da GoiEner, se existirem, dariam o recall verdadeiro.}
-{Taxas na execução principal 1,0 / 1,4 / 0,7\%; abaixo de 2\% em todas as execuções.}
+{Concordo: sem rótulos não consigo calcular a precision nem o recall, e a avaliação é descritiva. Há indícios: os alertas são raros, coincidem entre cidades e alguns caem em eventos conhecidos, como a Filomena. Mas as datas mudam entre execuções. O passo seguinte é injetar anomalias sintéticas de tamanho conhecido e medir quantas o ensemble apanha.}
+{Taxas na execução principal 1,0 / 1,4 / 0,7\%. Registos de avarias da GoiEner dariam o recall verdadeiro.}
 
 \qa{Alta}{Dezembro de 2021: Ómicron ou frio?}
 {A própria tese levanta esta confusão.}
-{Dizer de imediato que não é possível separá-los sem dados de temperatura. O detetor reage claramente à meteorologia (tempestade Filomena), o que é útil em termos operacionais mas torna a interpretação ambígua. Acrescentar que o conjunto de dezembro em várias cidades vem da execução principal; os retreinos mantêm alertas em dezembro para Vitoria, mas não para todas as cidades. A temperatura diária como variável de entrada da previsão tornaria a meteorologia ``esperada'' e deixaria apenas os desvios sem explicação.}
-{Execução principal: 9 dez 2021 em Vitoria e Donostia, 20 dez em Pamplona; resíduos sobretudo positivos.}
+{Não consigo separá-los sem dados de temperatura. O detetor reage claramente à meteorologia, como na Filomena, o que é útil mas torna a interpretação ambígua. Pôr a temperatura diária na previsão tornaria o frio esperado e deixaria só os desvios por explicar. É a primeira variável que acrescentaria.}
+{9 dez 2021 em Vitoria e Donostia, 20 dez em Pamplona; resíduos sobretudo positivos.}
 
-\qa{Alta}{É mesmo uma votação de cinco detetores? O z-score nunca dispara, o K-Means assinala um quarto dos dias, e o Isolation Forest e o LOF assinalam contagens idênticas.}
-{Um examinador atento vai ver que os detetores não são independentes nem estão todos ativos.}
-{Admiti-lo. O rolling z-score está, na prática, inativo (a tese refere que uma votação de 2 em 4 sem ele dá os mesmos dias). O Isolation Forest e o LOF estão fortemente correlacionados. O K-Means vota em um quarto dos dias na execução principal e em cerca de metade nos retreinos. Na prática, um dia é assinalado quando o Isolation Forest e o LOF concordam e mais um detetor se junta. Funciona como um filtro conservador, mas descrevê-lo assim é mais honesto. Melhorias: retirar ou recalibrar o K-Means, ponderar os detetores, ou dar a todos a mesma contaminação.}
-{Execução principal: K-Means 24--27\%, OC-SVM 8--11\%, IF e LOF 1,1--2,4\%, z-score 0--0,4\%.}
+\qa{Alta}{É mesmo uma votação de cinco detetores?}
+{O z-score quase não dispara, o K-Means assinala um quarto dos dias, o IF e o LOF dão contagens iguais.}
+{Tem razão, não são independentes. O rolling z-score quase não vota, o Isolation Forest e o LOF estão muito correlacionados e o K-Means vota em cerca de um quarto dos dias. Na prática, um dia é assinalado quando o Isolation Forest e o LOF concordam e mais um se junta. Continua a ser um filtro conservador; melhoraria retirando ou recalibrando o K-Means.}
+{K-Means 24--27\%, OC-SVM 8--11\%, IF e LOF 1,1--2,4\%, z-score 0--0,4\%.}
 
 \qa{Média}{O limiar de 3 em 5 não foi ajustado só para dar uma taxa bonita?}
 {Escolha de desenho arbitrária.}
-{É uma escolha pelo volume operacional, não ajustada com rótulos (não há). A tabela de sensibilidade mostra as alternativas: 2/5 assinala 5--8\% dos dias, demasiados para rever; 4/5 assinala zero dias em Donostia.}
+{Escolhi-o pelo volume de alertas, não com rótulos, que não existem. Com 2 em 5 assinalam-se 5 a 8\% dos dias, demasiados para um analista rever; com 4 em 5, Donostia fica sem nenhum. Com 3 em 5 fica cerca de 1\%.}
 {$\geq$2/5: 5,4--7,5\%; $\geq$3/5: 0,7--1,4\%; $\geq$4/5: 0--0,7\%.}
 
-\qa{Média}{A contaminação a priori de 2,2\% vem de resíduos horários de contadores individuais. Porquê aplicá-la a agregados diários das cidades?}
-{Diferença de escalas; consta das suas próprias limitações.}
-{Admiti-lo: os resíduos diários ao nível da cidade são muito menos voláteis, e a transferência não está validada. A contaminação foi depois calibrada por cidade a partir da distribuição dos resíduos de cada uma. Uma análise de sensibilidade sobre vários valores de contaminação resolveria a questão.}
-{2,2\% das leituras horárias para lá de 3$\sigma$.}
+\qa{Média}{A contaminação de 2,2\% vem de resíduos horários de contadores individuais. Porquê aplicá-la às cidades?}
+{Diferença de escalas; consta das próprias limitações.}
+{Tem razão, é uma transferência não validada: os resíduos diários da cidade são muito menos voláteis do que os horários de um contador. Uma análise de sensibilidade a vários valores de contaminação resolveria a dúvida, e a votação por maioria já reduz a dependência deste parâmetro.}
+{Não dizer que a calibração por cidade resolveu isto (ver a pergunta seguinte).}
 
-\qa{Média}{Chama ``generalização'' à taxa de anomalias mais alta no teste. Uma taxa baixa no treino não é apenas ajuste dentro da amostra?}
-{O argumento de treino vs teste é logicamente fraco.}
-{Concordar: a diferença é esperada, porque o modelo foi ajustado aos dados de treino. A prova com significado é se os alertas de teste caem em eventos identificáveis e não em datas aleatórias. Reformular o argumento dessa forma.}
-{Treino 0,39--0,68\% vs teste 0,72--1,43\% (execução de retreino).}
+\qa{Média}{Como foi feita a calibração por cidade da contaminação, e teve efeito?}
+{A tese apresenta-a como uma das quatro melhorias.}
+{Mede a fração de dias com $|z|$ acima de 3 em cada cidade, limitada entre 1 e 10\%. Na prática teve pouco efeito: em Vitoria e Donostia nenhum dia passou o limiar e ficou o valor de reserva de 2,2\%, e Pamplona ficou no mínimo de 1\%. A ideia estava certa, mas com estes resíduos caiu no valor por omissão.}
+{Vitoria 0,0220 e Donostia 0,0220 (reserva); Pamplona 0,0100 (mínimo).}
 
-\qa{Média}{Apenas 2 a 4 dias assinalados por cidade. Pode tirar conclusões de 9 dias?}
+\qa{Média}{Chama ``generalização'' à taxa mais alta no teste. Não é apenas ajuste dentro da amostra?}
+{O argumento de treino vs teste é fraco.}
+{Concordo, a diferença é esperada, porque o modelo foi ajustado aos dados de treino. A prova com mais significado é se os alertas do teste caem em eventos identificáveis e não em datas aleatórias, e é assim que reformularia o argumento.}
+{Treino 0,39--0,68\% vs teste 0,72--1,43\% (retreino).}
+
+\qa{Média}{Apenas 2 a 4 dias assinalados por cidade. Pode tirar conclusões disso?}
 {Potência estatística.}
-{Correto: não são estimativas de desempenho. A afirmação é qualitativa, e o próprio número é o que um operador teria pela frente: cerca de 3--5 dias por cidade por ano.}
-{3 + 4 + 2 = 9 dias de teste assinalados na execução principal.}
+{Correto, não são estimativas de desempenho; a afirmação é qualitativa. Mas o número em si é útil: é o que um analista teria por ano, cerca de 3 a 5 dias por cidade, um volume que se consegue rever.}
+{3 + 4 + 2 = 9 dias de teste na execução principal.}
 
-\qa{Baixa}{Porque não usar intervalos de previsão do modelo em vez de cinco detetores?}
-{Uma alternativa mais simples e fundamentada.}
-{Um limiar sobre o resíduo está incluído (o z-score). Os detetores multivariados acrescentam contexto, como a volatilidade recente do resíduo: os dias assinalados têm um desvio-padrão do resíduo a 7 dias 2,0--2,7 vezes mais alto. Intervalos de quantile regression ou conformal prediction do N-BEATS seriam uma alternativa limpa que vale a pena testar.}
+\qa{Baixa}{Porque não usar intervalos de previsão em vez de cinco detetores?}
+{Uma alternativa mais simples.}
+{O z-score já é um limiar sobre o resíduo. Os detetores multivariados acrescentam contexto, como a volatilidade recente do erro. Mas intervalos de quantile regression ou conformal prediction no N-BEATS seriam uma alternativa limpa, e testá-los-ia.}
 {Dias assinalados: resíduo absoluto 3,5--5,7 vezes o normal.}
+
+%==========================================================
+\section{Período completo e perfil dos dias assinalados (4.2.7 e 4.2.8)}
+
+\qa{Alta}{Com o Seasonal Naive, uma anomalia num ano não aparece como falsa anomalia no ano seguinte?}
+{A previsão é o valor de há 365 dias; a tese não fala deste ``eco''.}
+{Sim, e a tabela mostra-o: a previsão de Pamplona para 11 de janeiro de 2022 é o valor da Filomena de 2021. Usei o Seasonal Naive porque o N-BEATS só tem previsões no teste. Por isso, essa secção é exploratória, não o resultado principal. Para a tornar rigorosa, geraria previsões do N-BEATS em todo o período.}
+{Pamplona 11 jan 2022: previsão 0,5045 = real de 11 jan 2021. 6 mar 2021 = valor de 6 mar 2020.}
+
+\qa{Média}{Há dias assinalados com resíduo praticamente zero. Como é possível?}
+{Donostia 20 jan 2021: $-$0,0033; Vitoria 10 dez 2021: $-$0,0067.}
+{Os detetores multivariados não olham só para o erro do dia: usam também os lags, a volatilidade a 7 dias, o dia da semana e o mês. Esses dias foram assinalados pelo contexto, não pelo erro do próprio dia. Como melhoria, exigiria também um resíduo mínimo para emitir o alerta.}
+{Pamplona 6 jan 2021 é Dia de Reis, com resíduo de $-$0,024: não o atribuir à Filomena. A Filomena é o 11 jan ($+$0,224, 80\% acima do ano anterior).}
+
+\qa{Média}{O perfil dos dias assinalados não é circular?}
+{Compara as entradas dos detetores nos dias que eles escolheram.}
+{Concordo, é uma descrição do que o ensemble usa, não uma validação. Mostra que os dias assinalados têm erros 3,5 a 5,7 vezes maiores, o que é esperado. Validar exigiria rótulos ou anomalias sintéticas. E o desvio a 7 dias inclui o próprio dia, por isso não prova sozinho que a semana anterior já era volátil.}
+{\texttt{rolling\_std\_7d} 2,0--2,7 vezes; $z$ médio nos dias assinalados 0,2--1,7, bem abaixo de 3.}
+
+\qa{Baixa}{O rolling z-score usa dias futuros? Funcionaria em tempo real?}
+{O código usa uma janela centrada.}
+{Sim, a janela é centrada, com cerca de 15 dias antes e 15 depois. Numa análise retrospetiva não há problema; em produção trocaria por uma janela só com dias passados. Como o z-score quase não vota, o efeito nos alertas seria pequeno.}
+{\texttt{rolling(window=30, center=True)}.}
+
+\qa{Baixa}{Erros de texto nas secções 4.2.7 e 4.2.8}
+{Quem confira as tabelas encontra-os.}
+{Uma frase e seguir em frente: ``Tem razão, a tabela está certa e o texto não; o correto é este.''}
+{(1) ``Quatro dias em janeiro de 2018'': são três (8, 10, 14) e o de 14 é positivo; valores quase iguais sugerem dados imputados. (2) ``Replicam o conjunto do N-BEATS'': só Pamplona 20 dez 2021 coincide. (3) ``$z$ 73--133 vezes'': dá 73 / 60 / 112 e a razão não tem significado. (4) 6 vs 9 variáveis do detetor. (5) Taxas pré-COVID mais baixas ``por o sinal ser ruidoso'': argumento fraco.}
 
 %==========================================================
 \section{Generalização e prática}
 
 \qa{Média}{Funcionaria para outra empresa de energia ou outra região?}
 {Validade externa.}
-{O pipeline é genérico, mas as provas vêm de uma só cooperativa, sobretudo habitações, uma tarifa, duas regiões, e apenas feriados nacionais. Precisa de pelo menos 100 contadores por agregado e de alguns anos de histórico. A falta dos feriados regionais nota-se nos resultados: o Dia de San Sebastián (20 de janeiro) foi assinalado na análise do período completo. Acrescentar calendários regionais é uma correção simples.}
+{O pipeline é genérico, mas as provas vêm de uma só cooperativa, quase só habitações, em duas regiões. Precisa de pelo menos 100 contadores por agregado e de alguns anos de histórico. Também acrescentaria feriados regionais: o Dia de San Sebastián foi assinalado por não estar no calendário.}
 {Uma cooperativa; 2014--2022; País Basco e Navarra.}
 
 \qa{Média}{Como é que a GoiEner usaria isto na prática?}
 {Valor prático.}
-{Um processo diário em lote: agregar as leituras do dia anterior por cidade, prever, calcular o resíduo, votar e enviar qualquer alerta a um analista. O analista procura uma causa comum (meteorologia, feriado, erro de sistema). As avarias ao nível do contador precisam do caminho separado por contador. Retreinar periodicamente e fazer a média sobre sementes para ter alertas estáveis. A implementação em produção ficou fora do âmbito.}
-{0,7--1,4\% dos dias $\approx$ 3--5 dias por cidade por ano.}
+{Um processo diário: agregar as leituras de ontem por cidade, prever, calcular o resíduo, votar e mandar os alertas a um analista, que procura uma causa comum, como meteorologia ou um erro de sistema. Seriam 3 a 5 dias por cidade por ano. As avarias de um contador precisariam do caminho por contador.}
+{Retreinar periodicamente e fazer a média sobre sementes para ter alertas estáveis.}
 
 %==========================================================
 \section{Ensaiar estas seis primeiro}
 \begin{enumerate}[leftmargin=1.4em,itemsep=0.6ex]
   \item \textbf{Cidade vs contadores individuais:} ``Um compromisso deliberado. O nível da cidade apanha desvios partilhados; as avarias de um único contador precisam de previsões por contador, que são o próximo passo.''
-  \item \textbf{Sem rótulos:} ``A avaliação é descritiva. A injeção de anomalias sintéticas daria a precisão e o recall sem rótulos reais.''
+  \item \textbf{Sem rótulos:} ``A avaliação é descritiva. A injeção de anomalias sintéticas daria a precision e o recall sem rótulos reais.''
   \item \textbf{N-BEATS vs Random Forest:} ``Estão a 0,17 pp, mas o Random Forest apoia-se no valor do dia anterior, por isso uma anomalia contamina a sua própria previsão seguinte.''
   \item \textbf{Ómicron vs frio:} ``Não consigo separá-los sem a temperatura; é a primeira variável que acrescentaria.''
   \item \textbf{Cinco votos?:} ``Na prática, é o Isolation Forest e o LOF a concordar mais um; continua a ser um filtro conservador útil.''
